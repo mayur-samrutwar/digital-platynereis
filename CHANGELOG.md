@@ -8,7 +8,7 @@ A **major** release introduces a new experimental direction or mechanism, such a
 
 | Version | Date | Change in the experiment | Main finding | Release commit |
 | --- | --- | --- | --- | --- |
-| [v3.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v3.0.0) | 2026-12-18 | Coupled neurons through finite fluid and added an annelid pump and membrane model. | A transient discharge persisted without synaptic release. Changing initial ion levels eliminated it during the same minute. | [`v3.0.0`](https://github.com/mayur-samrutwar/platynereis-swim/tree/v3.0.0) |
+| [v3.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v3.0.0) | 2026-12-18 | Coupled neurons through finite fluid and added an annelid pump and membrane model. | A transient discharge persisted without synaptic release. Changing initial ion levels eliminated it during the same minute. | [`3f76802`](https://github.com/mayur-samrutwar/platynereis-swim/commit/3f76802f0f7b1bdba70eafc2ad017df8d7eda7f2) |
 | [v2.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v2.0.0) | 2026-12-18 | Removed the assumed swimming drive and modeled ion currents, ATP use and ciliary motion. | A brief discharge also occurred with synaptic release blocked. No sustained swimming emerged. | [`d2ee92f`](https://github.com/mayur-samrutwar/platynereis-swim/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) |
 | [v1.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v1.0.0) | 2026-12-18 | Replayed recorded stimuli and tested the effect of muscle delay on startle timing. | Mean absolute error in time to peak lift fell from 48.4 to 23.7 ms. | [`4a64695`](https://github.com/mayur-samrutwar/platynereis-swim/commit/4a64695488dce18b835e43d9cff7112d62688923) |
 
@@ -97,7 +97,7 @@ From a clean checkout, choose one block below. Each creates a recovery branch an
 
 ```sh
 git fetch origin --tags
-git switch -c restore-v3.0.0 v3.0.0
+git switch -c restore-v3.0.0 3f76802f0f7b1bdba70eafc2ad017df8d7eda7f2
 sh rhythm/check.sh
 ```
 
