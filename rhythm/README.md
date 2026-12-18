@@ -42,4 +42,4 @@ Each [full-network trial](results/v3/) has a CSV time series and a JSON record o
 
 To repeat the RNA extraction, download the original [Figure 3 source data 2 workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC5747525.1/elife-26349-fig3-data2.xlsx). From `rhythm/`, run `python3 analysis/transport_expression.py /path/to/workbook.xlsx` and then `python3 analysis/transport_profiles.py`. The extractor checks the workbook SHA-256. The reduced data are included.
 
-The archived [v2 instructions](https://github.com/mayur-samrutwar/platynereis-swim/blob/v2.0.0/rhythm/README.md) describe the earlier experiments. Their fixed-concentration controls are excluded from the v3 runner.
+The archived [v2 instructions](https://github.com/mayur-samrutwar/digital-platynereis/blob/v2.0.0/rhythm/README.md) describe the earlier experiments. Their fixed-concentration controls are excluded from the v3 runner.

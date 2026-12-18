@@ -1,16 +1,16 @@
 # Version history
 
-[Neural control of swimming in *Platynereis dumerilii*](README.md)
+[Digital Platynereis](README.md)
 
-The project follows one question across versions. How much of the larva’s behavior can we explain from its wiring and cellular physiology? Each row links to the exact source used for that stage of the experiment.
+Can a simulated animal use energy, maintain its internal state and behave on its own? Swimming is our first test. Each row links to the exact source used for that stage of the experiment.
 
 A **major** release introduces a new experimental direction or mechanism, such as the move to finite extracellular fluid in v3.0.0. A **minor** release advances the same approach, such as v3.1.0. A **patch** release corrects a bug, calculation or documentation, such as v3.1.2. Version numbers track changes in method. They do not measure biological fidelity.
 
 | Version | Date | Change in the experiment | Main finding | Release commit |
 | --- | --- | --- | --- | --- |
-| [v3.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v3.0.0) | 2026-12-18 | Coupled neurons through finite fluid and added an annelid pump and membrane model. | A transient discharge persisted without synaptic release. Changing initial ion levels eliminated it during the same minute. | [`3f76802`](https://github.com/mayur-samrutwar/platynereis-swim/commit/3f76802f0f7b1bdba70eafc2ad017df8d7eda7f2) |
-| [v2.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v2.0.0) | 2026-12-18 | Removed the assumed swimming drive and modeled ion currents, ATP use and ciliary motion. | A brief discharge also occurred with synaptic release blocked. No sustained swimming emerged. | [`d2ee92f`](https://github.com/mayur-samrutwar/platynereis-swim/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) |
-| [v1.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v1.0.0) | 2026-12-18 | Replayed recorded stimuli and tested the effect of muscle delay on startle timing. | Mean absolute error in time to peak lift fell from 48.4 to 23.7 ms. | [`4a64695`](https://github.com/mayur-samrutwar/platynereis-swim/commit/4a64695488dce18b835e43d9cff7112d62688923) |
+| [v3.0.0](https://github.com/mayur-samrutwar/digital-platynereis/releases/tag/v3.0.0) | 2026-12-18 | Coupled neurons through finite fluid and added an annelid pump and membrane model. | A transient discharge persisted without synaptic release. Changing initial ion levels eliminated it during the same minute. | [`3f76802`](https://github.com/mayur-samrutwar/digital-platynereis/commit/3f76802f0f7b1bdba70eafc2ad017df8d7eda7f2) |
+| [v2.0.0](https://github.com/mayur-samrutwar/digital-platynereis/releases/tag/v2.0.0) | 2026-12-18 | Removed the assumed swimming drive and modeled ion currents, ATP use and ciliary motion. | A brief discharge also occurred with synaptic release blocked. No sustained swimming emerged. | [`d2ee92f`](https://github.com/mayur-samrutwar/digital-platynereis/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) |
+| [v1.0.0](https://github.com/mayur-samrutwar/digital-platynereis/releases/tag/v1.0.0) | 2026-12-18 | Replayed recorded stimuli and tested the effect of muscle delay on startle timing. | Mean absolute error in time to peak lift fell from 48.4 to 23.7 ms. | [`4a64695`](https://github.com/mayur-samrutwar/digital-platynereis/commit/4a64695488dce18b835e43d9cff7112d62688923) |
 
 [Restore a version](#restore-a-version)
 
@@ -43,7 +43,7 @@ With the lower estimate, mean internal Na⁺ rose from 25 to 69.12 mM and mean v
 
 No sustained swimming emerged. The pump estimates, initial conditions, shared volume and membrane model are uncertain. The next priority is to constrain the resting state and ion recovery independently of any desired behavior.
 
-[Standalone simulator](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v3.0.0/Platynereis-v3.0.0.html) · [Methods](rhythm/TRANSPORT.md) · [Reproduction guide](rhythm/README.md) · [All 18 network trials](rhythm/results/v3/summary.csv)
+[Standalone simulator](https://github.com/mayur-samrutwar/digital-platynereis/releases/download/v3.0.0/Platynereis-v3.0.0.html) · [Methods](rhythm/TRANSPORT.md) · [Reproduction guide](rhythm/README.md) · [All 18 network trials](rhythm/results/v3/summary.csv)
 
 ## v2.0.0
 
@@ -62,7 +62,7 @@ No sustained swimming emerged. The pump estimates, initial conditions, shared vo
 
 The next test is whether the cells can maintain realistic ion concentrations during sustained activity without artificially fixing those concentrations.
 
-[Download](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v2.0.0/Rhythm-Lab.html) · [Methods](https://github.com/mayur-samrutwar/platynereis-swim/blob/v2.0.0/rhythm/METHODS.md) · [Reproduction guide](https://github.com/mayur-samrutwar/platynereis-swim/blob/v2.0.0/rhythm/README.md) · [All results](rhythm/results/)
+[Download](https://github.com/mayur-samrutwar/digital-platynereis/releases/download/v2.0.0/Rhythm-Lab.html) · [Methods](https://github.com/mayur-samrutwar/digital-platynereis/blob/v2.0.0/rhythm/METHODS.md) · [Reproduction guide](https://github.com/mayur-samrutwar/digital-platynereis/blob/v2.0.0/rhythm/README.md) · [All results](rhythm/results/)
 
 ## v1.0.0
 
@@ -76,7 +76,7 @@ Adding a muscle delay reduced the mean absolute time-to-peak error from 48.4 to 
 
 The model supplied background excitation and tuned the pause cycle against a reported period. Reproducing that period left the origin of the rhythm unresolved. This motivated removing the drive while retaining the same anatomy in v2.0.0.
 
-[Interactive model](https://www.mrsr.in/projects/swimming-lab) · [Download](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v1.0.0/Swimming-Lab.html) · [Demo](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v1.0.0/Swimming-demo.mp4) · [Methods](docs/methods.md) · [Held-out trials](results/held_out_peak.csv)
+[Interactive model](https://www.mrsr.in/projects/swimming-lab) · [Download](https://github.com/mayur-samrutwar/digital-platynereis/releases/download/v1.0.0/Swimming-Lab.html) · [Demo](https://github.com/mayur-samrutwar/digital-platynereis/releases/download/v1.0.0/Swimming-demo.mp4) · [Methods](docs/methods.md) · [Held-out trials](results/held_out_peak.csv)
 
 <details>
 <summary>View the model and sensory circuits</summary>

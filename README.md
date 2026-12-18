@@ -1,34 +1,30 @@
-# Neural control of swimming in *Platynereis dumerilii*
+# Digital Platynereis
 
-Can the reconstructed nervous system of a marine worm larva sustain swimming without an imposed motor command?
+**Can we recreate a living animal inside a computer, giving it the biological machinery to behave on its own?**
 
-**The model has yet to sustain swimming.** The latest experiment tested whether neurons can maintain their sodium and potassium gradients as they fire.
+We start with the [mapped nervous system](https://elifesciences.org/articles/97964) of a marine worm larva, *Platynereis dumerilii*. We model how its cells use energy, maintain their internal conditions and signal to one another. The challenge is to let behavior emerge without training the animal or scripting its movements.
 
-[Download v3.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v3.0.0/Platynereis-v3.0.0.html) · [Methods](rhythm/TRANSPORT.md) · [Results](rhythm/results/v3/summary.csv) · [Version history](CHANGELOG.md)
+**Swimming is the first test.** Can the larva move through water, sense what changes as it moves, and adjust what it does next? We have working parts of that loop. We haven’t demonstrated it in one autonomous animal.
 
-## Experiment
+[Try the early startle experiment](https://www.mrsr.in/projects/swimming-lab) · [Download the v3.0.0 simulator](https://github.com/mayur-samrutwar/digital-platynereis/releases/download/v3.0.0/Platynereis-v3.0.0.html) · [Version history](CHANGELOG.md)
 
-We kept the [1,627 classified neurons and 32,381 contacts](https://elifesciences.org/articles/97964) fixed. Each neuron exchanges ions with a thin fluid layer connected to a shared pool. ATP powers the sodium–potassium pump. No concentration is reset, and no training, stimulus or swimming rhythm drives the model.
+## What we’ve learned
 
-[Larval RNA profiles](rhythm/results/v3/expression.json) support the presence of pump subunits. We lack pump rates for the identified neurons, so we tested two estimates derived from [another marine annelid](https://pmc.ncbi.nlm.nih.gov/articles/PMC2215339/).
+**Wiring.** We modeled [1,627 neurons](rhythm/METHODS.md) and retained all [32,381 contacts](analysis/check_contacts.py) in the reconstruction, including connections to other cells. The map tells us which cells connect. Many connection strengths and electrical properties remain estimates.
 
-![Extracellular potassium and spikes over 60 simulated seconds. The lower pump estimate produced a burst with or without synaptic release. The upper estimate produced no spikes.](docs/ions.svg)
+**Neural activity.** In [v3.0.0](rhythm/TRANSPORT.md), we modeled how neurons spend energy to move sodium and potassium. One run produced [91,969 spikes](rhythm/results/v3/annelid.json) in a single burst. A similar burst occurred [with chemical synaptic release blocked](rhythm/results/v3/axonCut.json). Spike counts alone can’t tell us whether the wiring generated a coordinated action.
 
-With the [lower estimate](rhythm/results/v3/annelid.json), shared potassium rose from 10 to 38.22 mM. All 91,969 spikes occurred between 28.72 and 30.81 seconds. With the [upper estimate](rhythm/results/v3/upper.json), potassium ended at 10.56 mM and no neuron fired.
+![Reconstructed larva with the neural overlay and traces from the v3.0.0 ion experiment](docs/ion-dynamics.png)
 
-**The burst persisted with [synaptic release blocked](rhythm/results/v3/axonCut.json).** The cells still shared fluid. The result points to a loss of ion balance in the model. With [alternative starting sodium and chloride](rhythm/results/v3/extractedLow.json), the burst disappeared during the same minute. No primary ciliary band cell fired in these trials.
+## Work in progress
 
-## Project progress
+These two experiments are still local. The latest public release is [v3.0.0](rhythm/README.md).
 
-v1 tested startle timing. v2 removed the imposed swimming drive. v3 lets the extracellular environment change as neurons exchange ions. [Findings and recovery commits](CHANGELOG.md) · [Earlier online startle model](https://www.mrsr.in/projects/swimming-lab)
+- **v3.1.0** added chloride regulation. Three of four 30-minute network trials produced a single burst. One stayed quiet. None sustained swimming.
+- **v4.0.0** isolated the cilia, the tiny hairs that propel the larva. With fuel and a small initial imbalance, three simulated cilia beat 12.86 times per second without a timing signal. Their base was fixed. They lacked the [traveling wave seen in living larvae](https://doi.org/10.1126/sciadv.adw4067) and had no connection to the neural model.
 
-<details>
-<summary>Inspect and reproduce the trials</summary>
+## Next test
 
-Open the downloaded HTML file locally. Choose **ⓘ** to inspect the saved trials or **Experiment** to run a new one. The viewer runs offline.
+Can the model reproduce the wave, then pause and restart it through the mapped circuit? In [young larvae](https://elifesciences.org/articles/26000), removing one neuron called MC reduced pauses. We’ll test whether the same intervention in the model changes how often the cilia pause, without programming a stop command.
 
-![Neuron overlay with saved potassium and firing traces at 30–31 seconds.](docs/ion-dynamics.png)
-
-With Python 3.10+ and Node.js 20+, run `sh rhythm/check.sh` to verify the archive and rebuild the viewer. [Reproduction guide](rhythm/README.md) · [Plot code](docs/plot_ions.py)
-
-</details>
+[Reproduce v3.0.0](rhythm/README.md) · [Trial data](rhythm/results/v3/summary.csv)
