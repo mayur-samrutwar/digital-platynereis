@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rhythm Lab v__VERSION__ · Platynereis</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+ <h1>Platynereis dumerilii</h1>
+ <nav aria-label="View"><button data-view="body" aria-pressed="true">Specimen</button><button data-view="both">Overlay</button><button data-view="neural">Neurons</button></nav>
+ <div class="right">
+ <button id="inspect" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Experiment</button>
+ <button title="Results and methods" class="icon" id="about" aria-label="Results and methods"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="sea">
+   <canvas id="water" tabindex="0" aria-label="Modeled larva. Press Space to pause or resume."></canvas>
+   <div id="status"><span id="dot"></span><b id="activity">Starting</b> <span id="speed"></span></div>
+   <div id="flag" hidden></div>
+   <div id="controls">
+    <button class="icon" id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="icon" id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="icon" id="wide" title="Toggle wide view" aria-label="Toggle wide view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+   </div>
+   <div id="scale"><span id="unit"></span><div id="bar"></div></div>
+   <div id="hint"></div>
+   <div id="tip" hidden></div>
+   <button id="pin" hidden title="Clear selection"></button>
+   <div id="marker" hidden></div>
+ </section>
+ <aside id="drawer" hidden>
+  <div class="line"><h2 id="sheet">Experiment</h2><button class="icon" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+  <section id="signals">
+   <div class="line"><label for="currents">cMN currents</label>
+    <select id="currents"><option value="base">Baseline</option><option value="partialA">RNA hypothesis A</option><option value="partialB">RNA hypothesis B</option><option value="partialC">RNA hypothesis C</option><option value="density">Leech · density</option><option value="ratio">Leech · leak ratio</option><option value="strong">Leech · 2× ratio</option></select>
+   </div>
+   <div class="line"><label for="condition">Start</label>
+    <select id="condition"><option value="open">ATP supplied</option><option value="minis">Miniature release</option><option value="antagonist">Minis + ACh block</option><option value="silentMC">Minis + silent MC</option><option value="depleted">Empty ATP stores</option><option value="reserve">Stored ATP only</option><option value="blocked">No synaptic release</option><option value="locked">Dynein disabled</option><option value="quiet">No molecular noise</option></select>
+   </div>
+   <div class="line"><label for="seed">Random seed</label>
+    <select id="seed"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+   </div>
+   <p id="rationale">Settings restart the run. No stimulus is applied.</p>
+   <div id="traces">
+     <div class="line"><span>Cell</span><span>mV</span><span>Spikes</span></div>
+   </div>
+   <p>Tap a cell to follow its voltage. The first three are candidate rhythm generators. MC drives the main ciliary band.</p>
+   <button id="resultsLink">View completed trials ↗</button>
+   <p id="miniNote" hidden>Also allows individual vesicles to release without a spike. The assumed rate is 0.01 events per contact per second before ATP scaling. It has not been measured in this worm.</p>
+   <label class="line" for="catch">Pause after first spike<input type="checkbox" id="catch"></label>
+   <h3>Electrical activity</h3>
+   <div class="line"><span>Neurons that fired</span><span id="activeCount"></span></div>
+   <div class="line"><span>Last neuron to fire</span><button id="lastCell">None</button></div>
+   <div class="line"><span>Vesicles released</span><span id="releases"></span></div>
+   <div class="line"><span>Voltage range</span><span id="range"></span></div>
+   <div class="line"><span>Intracellular Na⁺</span><span id="sodium"></span></div>
+   <div class="line"><span>Intracellular K⁺</span><span id="potassium"></span></div>
+   <div class="line"><span>Na⁺/K⁺ pump current</span><span id="pump"></span></div>
+   <h3 id="cellTitle">MC</h3>
+   <p id="cellDesc"></p>
+   <h3>Body</h3>
+   <div class="line"><span>ATP in ciliated cells</span><span id="motorFuel"></span></div>
+   <div class="line"><span>Cilia RMS angular speed</span><span id="motion"></span></div>
+   <div class="line"><span>Mean muscle tension</span><span id="tension"></span></div>
+   <div class="line"><span>Axial displacement</span><span id="offset"></span></div>
+   <button id="export">Save trial CSV ↓</button>
+  </section>
+  <section id="notes" hidden>
+    <h3>Could the circuit start itself?</h3>
+    <p>The baseline ran for 60 simulated seconds with ATP and molecular fluctuations. None of the 1,627 neurons spiked. The body drifted 0.33 µm. The cilia moved back and forth without directed swimming.</p>
+    <h3>Could RNA identify the channels?</h3>
+    <p>We screened 125 expression profiles from younger larvae. Some contained sequences resembling HCN and low-threshold calcium channels. Only partial marker combinations matched the candidate cells, so their identities are unresolved.</p>
+    <p>Each of three exploratory assignments ran for 15 s. None produced a spike. These trials used leech current kinetics because the expression data cannot give channel timing or strength.</p>
+    <h3>Testing the candidate cells</h3>
+    <p id="finding"></p>
+    <div id="recorded"></div>
+    <p id="outcome"></p>
+    <p>Both bursts ended within the first quarter second at the default time step. Finer time steps changed the counts and duration. Sodium accumulated and potassium fell to implausible levels. Treat these runs as failed stress tests.</p>
+    <h3>One measured response</h3>
+    <p>In younger larvae, acetylcholine depolarizes the ciliated cells of the prototroch. They express an α9/10 receptor and can spike. We used their resting voltage of −70.45 mV and estimated an effective current from one published trace.</p>
+    <div id="comparison"></div>
+    <p>Both curves use the same calibration data. Several different membrane properties can explain this trace.</p>
+    <p>A separate measurement shows the gap. Primary band cells averaged about 2.2 spikes per second in daytime controls. The baseline model gave zero.</p>
+    <h3>Does transmission work?</h3>
+    <p>In a separate test we triggered one MC spike. Voltage rose in 21 of 23 primary band cells. Blocking their acetylcholine response reduced that to zero. None fired a spike.</p>
+    <h3>How the model works</h3>
+    <p>The same 32,381 contacts connect 6,725 traced entries, including fragments. The neurons start at −65 mV with squid sodium and potassium kinetics. The 23 primary band cells have an excitable membrane. Other entries use passive membranes.</p>
+    <p>The three leech settings add persistent sodium, a hyperpolarization-activated current and slow calcium to the three candidates. Their actual channels and conductances in this worm remain uncertain. No phase, beat rate, swim command or learned behavior enters the model.</p>
+    <p>Color maps −66 to −64 mV to reveal small neuronal voltage changes. Spikes count upward crossings of −10 mV. Contact strengths and most transmitter effects are estimates.</p>
+    <p>ATP supports pumps and molecular motors. Cutting supply leaves existing stores intact. Axial motion follows a simplified drag model with 72 ciliated cells. Steering, body bending and sensory feedback are absent.</p>
+    <h3>Read the studies</h3>
+    <p><a href="https://elifesciences.org/articles/97964">Reconstructed anatomy ↗</a><br><a href="https://elifesciences.org/articles/26000">Ciliary circuit ↗</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4182423/#fig6">Electrical recordings ↗</a><br><a href="https://elifesciences.org/articles/26349">Single-cell expression ↗</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5808133/">Leech current models ↗</a></p>
+    <button id="return">Back to experiment</button>
+  </section>
+ </aside>
+</main>
+<section id="strip">
+ <div class="scope"><div><span id="cellLabel">MC · mV</span><strong id="vRead"></strong></div><canvas id="volt"></canvas></div>
+ <div class="scope"><div><span>Neuronal ATP · mM</span><strong id="aRead"></strong></div><canvas id="fuel"></canvas></div>
+ <div class="scope"><div><span>Axial displacement · µm</span><strong id="xRead"></strong></div><canvas id="travel"></canvas></div>
+</section>
+<footer>
+ <div><button class="icon" id="play" aria-label="Pause" title="Play or pause"><svg viewBox="0 0 24 24"><path id="playShape" fill="currentColor" stroke="none" d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+ <time id="clock">0.000 s</time>
+ <select id="rate" aria-label="Maximum playback speed"><option value=".025">0.025×</option><option value=".05">0.05×</option><option value=".1" selected>0.1×</option><option value=".25">0.25×</option></select></div>
+ <nav><button id="supply" aria-pressed="true">Cut ATP supply</button></nav>
+ <div class="right"><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>Reset</button></div>
+</footer>
+<script id="scenarios" type="application/json">__SCENARIOS__</script>
+<script id="evidence" type="application/json">__EVIDENCE__</script>
+<script id="record" type="application/json">__CELLS__</script>
+<script id="geom" type="application/json">__ANATOMY__</script>
+<script>__JS__</script>
+</body>
+</html>

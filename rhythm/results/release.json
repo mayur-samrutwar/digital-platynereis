@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "seed": 2,
+    "dt": 0.05,
+    "feed": true,
+    "empty": false,
+    "synapses": true,
+    "channels": true,
+    "motors": true,
+    "motorNoise": true,
+    "gContact": 0.08,
+    "excitatory": 0.5,
+    "diameter": 0.25,
+    "gateDensity": 1,
+    "release": 0.25,
+    "miniHz": 0.01,
+    "blockAch": false,
+    "currents": 0,
+    "scaleMode": "capacitance",
+    "factor": 1,
+    "silenceMC": false
+  },
+  "stats": {
+    "name": "release",
+    "seconds": 20,
+    "ms": 20000,
+    "spikes": 2,
+    "cMNvl": 0,
+    "cMNd": 0,
+    "cMNATO": 0,
+    "MC": 0,
+    "bandEvents": 0,
+    "bandVoltage": -70.45000000000051,
+    "neuronsFired": 2,
+    "releases": 4953,
+    "meanVoltage": -64.97497501499375,
+    "minVoltage": -65.6763379925494,
+    "maxVoltage": -64.15124792064964,
+    "meanATP": 2.3241406082548015,
+    "meanNa": 62.00713106810083,
+    "meanK": 398.1453031477907,
+    "meanPump": 2.151662514318915,
+    "ciliaRMS": 68.56136442286385,
+    "muscleTension": 0.015255978637839358,
+    "axialUM": 0.7243080422650341,
+    "axialUMperMS": 0.07259389158215607,
+    "absoluteTravelUM": 780.0120847910955,
+    "usedATP": 1833245694223.0227,
+    "suppliedATP": 1787190162897.5107,
+    "pumpATP": 1125861890284.396,
+    "motorATP": 423734749.7035364,
+    "peakCandidateSample": -64.5705210014831,
+    "peakMCSample": -64.56185551939015,
+    "peakBandSample": -69.65265212664389,
+    "excursionSample": 1.8128284296446797
+  },
+  "events": [
+    [
+      2920,
+      1481,
+      "1436454",
+      1
+    ],
+    [
+      5570,
+      715,
+      "1841368",
+      2
+    ]
+  ]
+}

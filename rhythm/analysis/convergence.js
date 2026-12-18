@@ -1,0 +1,48 @@
+'use strict';
+const { physiology } = require('../src/engine'),
+  data = require('../data/cells.json'),
+  fs = require('node:fs');
+const indices = ['85530', '1560393', '1302189'].map((id) =>
+  data.nodes.findIndex((n) => n.id === id),
+);
+const sample = {
+  nodes: indices.map((i) => data.nodes[i]),
+  geometry: indices.map((i) => data.geometry[i]),
+  edges: [],
+  paths: [],
+  receptor: data.receptor,
+};
+const result = [];
+for (const dt of [0.05, 0.025, 0.0125, 0.00625, 0.003125, 0.0015625, 0.00078125]) {
+  const g = physiology(sample, {
+    isolatedTest: true,
+    dt,
+    currents: 7,
+    scaleMode: 'leak',
+    factor: 2,
+    channels: false,
+  });
+  const spikes = indices.map(() => []);
+  for (let k = 0; k < 4000; k++) {
+    g.tick();
+    for (let j = 0; j < 3; j++) if (g.spikes[j] > spikes[j].length) spikes[j].push(g.ms);
+  }
+  for (let i = 0; i < 3; i++) {
+    const times = spikes[i];
+    const row = {
+      dt,
+      cell: sample.nodes[i].name,
+      spikes: times.length,
+      lastSpike_ms: times.at(-1) ?? '',
+      end_mV: g.v[i],
+      Na_mM: g.nai[i],
+      K_mM: g.ki[i],
+      ATP_mM: g.atp[i],
+    };
+    result.push(row);
+  }
+}
+fs.writeFileSync(
+  'results/convergence.csv',
+  [Object.keys(result[0]), ...result.map(Object.values)].map((x) => x.join(',')).join('\n') + '\n',
+);

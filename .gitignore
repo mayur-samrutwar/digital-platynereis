@@ -4,3 +4,5 @@ __pycache__/
 /Swimming-Lab.html
 /check.html
 *.zip
+/rhythm/data/cells.json
+/rhythm/*.html

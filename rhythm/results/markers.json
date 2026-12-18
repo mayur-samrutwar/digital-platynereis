@@ -1,0 +1,276 @@
+{
+  "0": {
+    "nAbove": {
+      "AChR9_10": 72,
+      "NaV": 32,
+      "HCN": 40,
+      "DBH": 8,
+      "VAChT": 46,
+      "T_type": 45,
+      "allatotropin": 10,
+      "DLamide": 8,
+      "FLamide": 4,
+      "FVamide": 4,
+      "L11": 5,
+      "pdf": 47
+    },
+    "markerSets": {
+      "cMNvl": [
+        "pdf",
+        "FLamide",
+        "FVamide"
+      ],
+      "cMNd_partial": [
+        "pdf",
+        "L11"
+      ],
+      "cMNATO": [
+        "allatotropin",
+        "DLamide",
+        "DBH"
+      ],
+      "cMNATO_peptides": [
+        "allatotropin",
+        "DLamide"
+      ],
+      "MC_partial": [
+        "pdf",
+        "VAChT"
+      ]
+    },
+    "hits": {
+      "cMNvl": [],
+      "cMNd_partial": [
+        "ERR700557/ERR700611",
+        "ERR700516/ERR700489"
+      ],
+      "cMNATO": [],
+      "cMNATO_peptides": [
+        "ERR700557/ERR700611",
+        "ERR700487/ERR700617"
+      ],
+      "MC_partial": [
+        "ERR592627",
+        "ERR592499",
+        "ERR592506",
+        "ERR700550/ERR700543",
+        "ERR700486/ERR700514",
+        "ERR700557/ERR700611",
+        "ERR700565/ERR700509",
+        "ERR700529/ERR700558",
+        "ERR592533",
+        "ERR592577",
+        "ERR592569",
+        "ERR700533/ERR700547",
+        "ERR700623/ERR700584",
+        "ERR700535/ERR700578",
+        "ERR700614/ERR700574",
+        "ERR700570/ERR700592",
+        "ERR700517/ERR700602",
+        "ERR700612/ERR700610",
+        "ERR700516/ERR700489",
+        "ERR700604/ERR700569",
+        "ERR700553/ERR700586",
+        "ERR700487/ERR700617",
+        "ERR700615/ERR700501",
+        "ERR700607/ERR700518",
+        "ERR700554/ERR700595",
+        "ERR700546/ERR700568",
+        "ERR700536/ERR700561",
+        "ERR700587/ERR700510",
+        "ERR700560/ERR700600",
+        "ERR700613/ERR700534",
+        "ERR700490/ERR700566",
+        "ERR592548"
+      ]
+    },
+    "overlap": {
+      "cMNvl": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNd_partial": {
+        "HCN": 1,
+        "T_type": 2,
+        "NaV": 2
+      },
+      "cMNATO": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNATO_peptides": {
+        "HCN": 2,
+        "T_type": 2,
+        "NaV": 1
+      },
+      "MC_partial": {
+        "HCN": 16,
+        "T_type": 25,
+        "NaV": 14
+      }
+    }
+  },
+  "0.5": {
+    "nAbove": {
+      "AChR9_10": 42,
+      "NaV": 11,
+      "HCN": 14,
+      "DBH": 6,
+      "VAChT": 11,
+      "T_type": 15,
+      "allatotropin": 6,
+      "DLamide": 2,
+      "FLamide": 4,
+      "FVamide": 2,
+      "L11": 5,
+      "pdf": 43
+    },
+    "markerSets": {
+      "cMNvl": [
+        "pdf",
+        "FLamide",
+        "FVamide"
+      ],
+      "cMNd_partial": [
+        "pdf",
+        "L11"
+      ],
+      "cMNATO": [
+        "allatotropin",
+        "DLamide",
+        "DBH"
+      ],
+      "cMNATO_peptides": [
+        "allatotropin",
+        "DLamide"
+      ],
+      "MC_partial": [
+        "pdf",
+        "VAChT"
+      ]
+    },
+    "hits": {
+      "cMNvl": [],
+      "cMNd_partial": [
+        "ERR700557/ERR700611",
+        "ERR700516/ERR700489"
+      ],
+      "cMNATO": [],
+      "cMNATO_peptides": [],
+      "MC_partial": [
+        "ERR592499",
+        "ERR592506",
+        "ERR592577",
+        "ERR700604/ERR700569"
+      ]
+    },
+    "overlap": {
+      "cMNvl": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNd_partial": {
+        "HCN": 0,
+        "T_type": 1,
+        "NaV": 0
+      },
+      "cMNATO": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNATO_peptides": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "MC_partial": {
+        "HCN": 1,
+        "T_type": 2,
+        "NaV": 1
+      }
+    }
+  },
+  "1": {
+    "nAbove": {
+      "AChR9_10": 26,
+      "NaV": 4,
+      "HCN": 11,
+      "DBH": 4,
+      "VAChT": 8,
+      "T_type": 7,
+      "allatotropin": 4,
+      "DLamide": 1,
+      "FLamide": 4,
+      "FVamide": 2,
+      "L11": 4,
+      "pdf": 37
+    },
+    "markerSets": {
+      "cMNvl": [
+        "pdf",
+        "FLamide",
+        "FVamide"
+      ],
+      "cMNd_partial": [
+        "pdf",
+        "L11"
+      ],
+      "cMNATO": [
+        "allatotropin",
+        "DLamide",
+        "DBH"
+      ],
+      "cMNATO_peptides": [
+        "allatotropin",
+        "DLamide"
+      ],
+      "MC_partial": [
+        "pdf",
+        "VAChT"
+      ]
+    },
+    "hits": {
+      "cMNvl": [],
+      "cMNd_partial": [
+        "ERR700516/ERR700489"
+      ],
+      "cMNATO": [],
+      "cMNATO_peptides": [],
+      "MC_partial": [
+        "ERR592499",
+        "ERR592506"
+      ]
+    },
+    "overlap": {
+      "cMNvl": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNd_partial": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNATO": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "cMNATO_peptides": {
+        "HCN": 0,
+        "T_type": 0,
+        "NaV": 0
+      },
+      "MC_partial": {
+        "HCN": 1,
+        "T_type": 0,
+        "NaV": 0
+      }
+    }
+  }
+}

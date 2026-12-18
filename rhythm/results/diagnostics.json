@@ -1,0 +1,111 @@
+{
+  "noPulse": {
+    "MC": 0,
+    "responders": 0,
+    "meanPeak_mV": 0,
+    "maxPeak_mV": 0,
+    "bandEvents": 0
+  },
+  "test": {
+    "MC": 1,
+    "responders": 21,
+    "meanPeak_mV": 2.1193462705187485,
+    "maxPeak_mV": 4.931222284631787,
+    "bandEvents": 0
+  },
+  "block": {
+    "MC": 1,
+    "responders": 0,
+    "meanPeak_mV": 0,
+    "maxPeak_mV": 0,
+    "bandEvents": 0
+  },
+  "silent": {
+    "MC": 1,
+    "responders": 0,
+    "meanPeak_mV": 0,
+    "maxPeak_mV": 0,
+    "bandEvents": 0
+  },
+  "trials": [
+    {
+      "units": 1,
+      "blockAch": false,
+      "peak_mV": 2.4237965536350714,
+      "events": 0
+    },
+    {
+      "units": 2,
+      "blockAch": false,
+      "peak_mV": 4.742162034176772,
+      "events": 0
+    },
+    {
+      "units": 4,
+      "blockAch": false,
+      "peak_mV": 9.08501636403279,
+      "events": 0
+    },
+    {
+      "units": 8,
+      "blockAch": false,
+      "peak_mV": 16.73973120736011,
+      "events": 0
+    },
+    {
+      "units": 16,
+      "blockAch": false,
+      "peak_mV": 28.918114037533385,
+      "events": 0
+    },
+    {
+      "units": 32,
+      "blockAch": false,
+      "peak_mV": 46.70270646918573,
+      "events": 0
+    },
+    {
+      "units": 64,
+      "blockAch": false,
+      "peak_mV": 107.46448485288623,
+      "events": 1
+    }
+  ],
+  "halfStep": {
+    "units": 1,
+    "blockAch": false,
+    "peak_mV": 2.4251643035650545,
+    "events": 0
+  },
+  "alternatives": [
+    {
+      "tau": 1.5,
+      "units": 1,
+      "blockAch": false,
+      "peak_mV": 2.407607115616514,
+      "events": 0
+    },
+    {
+      "tau": 2.5,
+      "units": 1,
+      "blockAch": false,
+      "peak_mV": 2.4101240231901357,
+      "events": 0
+    },
+    {
+      "tau": 3,
+      "units": 1,
+      "blockAch": false,
+      "peak_mV": 2.4237965536350714,
+      "events": 0
+    },
+    {
+      "tau": 4,
+      "units": 1,
+      "blockAch": false,
+      "peak_mV": 2.3724082409996896,
+      "events": 0
+    }
+  ],
+  "rmse_mV": 0.040728885795129004
+}

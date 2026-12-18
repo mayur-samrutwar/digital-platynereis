@@ -1,0 +1,27 @@
+{
+  "cMNvl": {
+    "n": 13,
+    "median": 0.87
+  },
+  "cMNATO": {
+    "n": 14,
+    "median": -0.316
+  },
+  "cMNdc": {
+    "n": 15,
+    "median": 0.776
+  },
+  "MC": {
+    "n": 31,
+    "median": 0.885
+  },
+  "preablation": {
+    "n": 9,
+    "median": 1.704546
+  },
+  "postablation": {
+    "n": 9,
+    "median": 0.3108808
+  },
+  "pairs_with_fewer_arrests": 9
+}
