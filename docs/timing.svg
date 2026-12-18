@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="286" viewBox="0 0 912 286" role="img">
+<title>Mean absolute error in time to peak lift for each held-out larva</title>
+<rect width="912" height="286" fill="#08171d"/>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#b7c9cf">
+<text x="28" y="36" font-size="18" font-weight="bold" fill="#f0f5f3">Mean absolute timing error by larva (ms)</text>
+<circle cx="617" cy="30" r="5.5" fill="#ffc779"/>
+<text x="632" y="35" fill="#f0f5f3">Original</text>
+<rect x="727" y="24.5" width="11" height="11" fill="#85e8ce"/>
+<text x="748" y="35" fill="#f0f5f3">With muscle delay</text>
+<path d="M77 233.0H884" stroke="#294149"/>
+<text x="59" y="238.0" text-anchor="end">0</text>
+<path d="M77 192.0H884" stroke="#294149"/>
+<text x="59" y="197.0" text-anchor="end">25</text>
+<path d="M77 151.0H884" stroke="#294149"/>
+<text x="59" y="156.0" text-anchor="end">50</text>
+<path d="M77 110.0H884" stroke="#294149"/>
+<text x="59" y="115.0" text-anchor="end">75</text>
+<path d="M77 69.0H884" stroke="#294149"/>
+<text x="59" y="74.0" text-anchor="end">100</text>
+<g><title>L030317 · Original 66.9 ms · With muscle delay 30.2 ms</title>
+<path d="M119 123.32V183.43" stroke="#79939a" stroke-width="2"/>
+<circle cx="119" cy="123.32" r="6" fill="#ffc779"/>
+<rect x="113.5" y="177.93" width="11" height="11" fill="#85e8ce"/>
+<text x="119" y="261" text-anchor="middle">L030317</text></g>
+<g><title>L130417 · Original 32.1 ms · With muscle delay 17.6 ms</title>
+<path d="M209 180.42V204.08" stroke="#79939a" stroke-width="2"/>
+<circle cx="209" cy="180.42" r="6" fill="#ffc779"/>
+<rect x="203.5" y="198.58" width="11" height="11" fill="#85e8ce"/>
+<text x="209" y="261" text-anchor="middle">L130417</text></g>
+<g><title>L140317 · Original 40.0 ms · With muscle delay 11.3 ms</title>
+<path d="M299 167.44V214.39" stroke="#79939a" stroke-width="2"/>
+<circle cx="299" cy="167.44" r="6" fill="#ffc779"/>
+<rect x="293.5" y="208.89" width="11" height="11" fill="#85e8ce"/>
+<text x="299" y="261" text-anchor="middle">L140317</text></g>
+<g><title>L150317 · Original 32.2 ms · With muscle delay 13.7 ms</title>
+<path d="M389 180.22V210.58" stroke="#79939a" stroke-width="2"/>
+<circle cx="389" cy="180.22" r="6" fill="#ffc779"/>
+<rect x="383.5" y="205.08" width="11" height="11" fill="#85e8ce"/>
+<text x="389" y="261" text-anchor="middle">L150317</text></g>
+<g><title>L200217 · Original 43.5 ms · With muscle delay 24.6 ms</title>
+<path d="M479 161.74V192.57" stroke="#79939a" stroke-width="2"/>
+<circle cx="479" cy="161.74" r="6" fill="#ffc779"/>
+<rect x="473.5" y="187.07" width="11" height="11" fill="#85e8ce"/>
+<text x="479" y="261" text-anchor="middle">L200217</text></g>
+<g><title>L220317 · Original 49.3 ms · With muscle delay 26.4 ms</title>
+<path d="M569 152.12V189.69" stroke="#79939a" stroke-width="2"/>
+<circle cx="569" cy="152.12" r="6" fill="#ffc779"/>
+<rect x="563.5" y="184.19" width="11" height="11" fill="#85e8ce"/>
+<text x="569" y="261" text-anchor="middle">L220317</text></g>
+<g><title>L230217 · Original 31.8 ms · With muscle delay 21.1 ms</title>
+<path d="M659 180.87V198.37" stroke="#79939a" stroke-width="2"/>
+<circle cx="659" cy="180.87" r="6" fill="#ffc779"/>
+<rect x="653.5" y="192.87" width="11" height="11" fill="#85e8ce"/>
+<text x="659" y="261" text-anchor="middle">L230217</text></g>
+<g><title>L230317 · Original 63.0 ms · With muscle delay 27.0 ms</title>
+<path d="M749 129.73V188.67" stroke="#79939a" stroke-width="2"/>
+<circle cx="749" cy="129.73" r="6" fill="#ffc779"/>
+<rect x="743.5" y="183.17" width="11" height="11" fill="#85e8ce"/>
+<text x="749" y="261" text-anchor="middle">L230317</text></g>
+<g><title>L240317 · Original 91.1 ms · With muscle delay 53.5 ms</title>
+<path d="M839 83.53V145.19" stroke="#79939a" stroke-width="2"/>
+<circle cx="839" cy="83.53" r="6" fill="#ffc779"/>
+<rect x="833.5" y="139.69" width="11" height="11" fill="#85e8ce"/>
+<text x="839" y="261" text-anchor="middle">L240317</text></g>
+</g></svg>

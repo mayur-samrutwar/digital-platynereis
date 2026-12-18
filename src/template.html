@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platynereis · Swimming lab</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+ <h1>Platynereis dumerilii</h1>
+ <nav aria-label="View"><button data-view="body" aria-pressed="true">Specimen</button><button data-view="both">Overlay</button><button data-view="neural">Neurons</button></nav>
+ <div class="right">
+ <button id="inspect" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Signals</button>
+ <button title="Methods and controls" class="icon" id="about" aria-label="Methods and controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="sea">
+   <canvas id="water" tabindex="0" aria-label="Live larva. Click the water to stimulate it. Use H or T for head or tail pulses and Space to pause."></canvas>
+   <div id="status"><span id="dot"></span><b id="activity">Swimming</b> <span id="speed"></span></div>
+   <div id="flag" hidden></div>
+   <div id="controls">
+    <button class="icon" id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="icon" id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="icon" id="wide" title="Toggle wide view with trail" aria-label="Toggle wide view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+   </div>
+   <div id="scale"><span id="unit"></span><div id="bar"></div></div>
+   <div id="hint">Click the water to send a ripple</div>
+   <div id="tip" hidden></div>
+   <button id="pin" hidden title="Clear highlighted circuit"></button>
+   <div id="marker" hidden></div>
+ </section>
+ <aside id="drawer" hidden>
+  <div class="line"><h2 id="sheet">Signals</h2><button class="icon" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+  <section id="signals">
+    <div class="line"><label for="condition">Circuit</label>
+     <select id="condition">
+      <option value="intact">Intact</option><option value="silent">Tonic drive off</option><option value="cut">Block all synapses</option>
+      <option value="noTouch">Silence collar receptors</option><option value="noEyes">Silence eye receptors</option>
+      <option value="noRope">Silence Rope</option><option value="noMotor">Silence MN1 &amp; MN2</option><option value="noMC">Silence MC</option>
+      <option value="noSer">Silence serotonin cells</option><option value="noClock">Silence cMN trio</option><option value="noCilia">Silence ciliary bands</option>
+     </select>
+    </div>
+    <div class="line"><label for="level">Stimulus strength</label><output id="power"></output></div>
+    <input type="range" min="1" max="200" value="100" id="level">
+    <div class="pair"><button id="head">Pulse head <kbd>H</kbd></button><button id="tail">Pulse tail <kbd>T</kbd></button></div>
+    <div class="pair"><button id="left">Light left <kbd>←</kbd></button><button id="right">Light right <kbd>→</kbd></button></div>
+    <h3>Neural activity</h3>
+    <p>Select a trace to locate its cells. Each line shows eight seconds of modeled activity on its own scale.</p>
+    <div id="traces"></div>
+    <div class="line"><h3>Movement</h3><button id="export">Save CSV ↓</button></div>
+    <div class="line"><span>Ciliary drive</span><span id="prop"></span></div>
+    <div class="line"><span>Appendage lift</span><span id="raised"></span></div>
+    <p id="detail"></p>
+  </section>
+  <section id="notes" hidden>
+   <h3>Swimming with a reconstructed circuit</h3>
+   <p>One continuous model updates 6,725 reconstructed entries every 2 ms. It uses 32,381 recorded contacts grouped into 19,075 directed pairs. Some entries are fragments of the same cell. Neural activity and the surrounding tissue are simulated.</p>
+   <h3>How to explore</h3>
+   <p>Choose Ripple and click near the head or tail. Choose Light and click or drag to place a persistent source. Clear it to return to free swimming. The wide view reveals a longer path. Space pauses the experiment.</p>
+   <p>Choose Neurons to see 1,627 classified neurons, drawn with their measured markers and up to three long branch segments per cell. A square marks the one without a unique cell-body tag. Cooler colors indicate lower activity. Hover over a marker for its name and rate. In Signals, select a trace to highlight the corresponding cells. White rings identify them, even at rest.</p>
+   <h3>What supplies the drive?</h3>
+   <p>Assumed background excitation of serotonergic and cMN cells sustains movement. Slow adaptation in two interacting cMN cells produces pauses. We tuned the cycle to a reported 71-second median and initialized it near its first pause. Small seeded changes in motor excitability vary the path. ATP, metabolism and electrical spikes are outside this model.</p>
+   <h3>Test the wiring</h3>
+   <p>In Signals, silence the collar receptors and try a ripple again. Silence eye receptors and repeat a light test. Block all synapses to disconnect sensory activity from motion. Reset restores the original circuit.</p>
+   <p>Light contrast reaches 22 eye receptors. A pulse excites 19 anterior and 12 posterior collar receptors according to distance. Only ciliated cells and muscles drive propulsion, turning and bristle extension. The surface illustration, planar mechanics, synaptic gains and most signs are assumptions. Speeds are estimates in nominal model units.</p>
+   <h3>How well does it match?</h3>
+   <p>We compared the timing of peak lift in 123 strong responses from nine larvae. Adding mechanical delay reduced average absolute error from 48 to 24 ms when the delay was chosen on eight animals and tested on the ninth. Movement still tends to start late. The test used previously studied data and does not validate free swimming.</p>
+   <h3>Research</h3>
+   <p><a href="https://elifesciences.org/articles/97964">Anatomy and connectivity ↗</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5531833/">Ciliary rhythm ↗</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6294549/">Vibration response ↗</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4059887/">Light steering ↗</a></p>
+  </section>
+ </aside>
+</main>
+<footer>
+ <div><button class="icon" id="play" aria-label="Pause" title="Play or pause"><svg viewBox="0 0 24 24"><path id="playShape" fill="currentColor" stroke="none" d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button>
+ <time id="clock">00:00.0</time>
+ <select id="rate" aria-label="Simulation speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+ <nav aria-label="Stimulus">
+ <button data-tool="wave" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="10" ry="5"/><ellipse cx="12" cy="13.5" rx="5.6" ry="2.6"/><path d="M12 4v3"/></svg>Ripple</button>
+ <button data-tool="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>Light</button>
+ </nav>
+ <div class="right"><button id="clear" hidden>Clear light</button><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>Reset</button></div>
+</footer>
+<script id="record" type="application/json">__DATA__</script>
+<script>__CODE__</script>
+</body>
+</html>

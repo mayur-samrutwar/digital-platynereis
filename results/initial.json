@@ -1,0 +1,35 @@
+{
+  "Head": {
+    "n": 175,
+    "observed_wide": 96,
+    "model_reaches_10pct_on_wide": 93,
+    "angle_vs_model_rank": 0.6711450149379717,
+    "angle_vs_speed_rank": 0.6876757633117737,
+    "wide_onset_ms": 31.0413148415,
+    "model_onset_ms": 42,
+    "wide_peak_ms": 125.327584441,
+    "model_peak_ms": 86.0
+  },
+  "Pygid": {
+    "n": 64,
+    "observed_wide": 27,
+    "model_reaches_10pct_on_wide": 27,
+    "angle_vs_model_rank": 0.44934583858709476,
+    "angle_vs_speed_rank": 0.46863992819630806,
+    "wide_onset_ms": 43.04778304,
+    "model_onset_ms": 46,
+    "wide_peak_ms": 133.333333341,
+    "model_peak_ms": 86
+  },
+  "All": {
+    "n": 239,
+    "observed_wide": 123,
+    "model_reaches_10pct_on_wide": 120,
+    "angle_vs_model_rank": 0.616924240879505,
+    "angle_vs_speed_rank": 0.5738916125691335,
+    "wide_onset_ms": 34.18803419,
+    "model_onset_ms": 44.0,
+    "wide_peak_ms": 128.02275958500002,
+    "model_peak_ms": 86
+  }
+}
