@@ -705,3 +705,15 @@ kbd {
  main{position:relative}
  #flag{top:35px}
 }
+#ionMode{max-width:64%}
+.scope select{font:inherit;color:inherit;padding:0;min-width:0;max-width:76%;text-overflow:ellipsis}
+#selection{overflow-wrap:anywhere}
+#notes .legend{flex-wrap:wrap}
+#notes .legend span{white-space:nowrap}
+#inspectTime{display:block;width:100%;accent-color:#b4dfd6;margin-bottom:12px}
+#snapshot{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;font-variant-numeric:tabular-nums}
+#snapshot td,#snapshot th{font-weight:400;padding:6px 0;border-bottom:1px solid var(--rule);text-align:right}
+#snapshot th:first-child{text-align:left}
+#snapshot thead{color:#adbbbd}
+#timeLabel{color:#c4d5d8}
+label[for="inspectTime"]{font-size:13px}

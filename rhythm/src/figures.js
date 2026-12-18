@@ -16,7 +16,7 @@ function buildFigures() {
         'H302" stroke="#314145" stroke-width=".7"/><text x="24" y="' +
         (y(k) + 3) +
         '" text-anchor="end" fill="#b9c7c9" stroke="none">' +
-        Number(k.toFixed(2)) +
+        (k >= 1000 ? +(k / 1000).toFixed(1) + 'k' : Number(k.toFixed(2))) +
         '</text>';
     }
     s +=
@@ -37,45 +37,106 @@ function buildFigures() {
         row.points.map(([t, n]) => x(t).toFixed(2) + ',' + y(n).toFixed(2)).join(' ') +
         '"/>';
     }
+    if (target !== 'comparison')
+      s +=
+        '<path class="cursor" d="M0 15 V100" stroke="#d2e5ed" stroke-opacity=".7" stroke-width="1"/>';
     el(target).innerHTML =
       s +
       '</svg><div class="legend">' +
-      lines.map((a) => '<span style="color:' + a.color + '">' + a.name + '</span>').join('') +
+      (target === 'counts'
+        ? ''
+        : lines.map((a) => '<span style="color:' + a.color + '">' + a.name + '</span>').join('')) +
       '</div>';
   }
   graph('comparison', 'Change in prototroch voltage', 10.5, 'ms', 2.6, 'Δ mV', [
     { color: honey, points: e.response.map((a) => [a[0], a[1]]), name: 'Digitized' },
     { color: ink, points: e.response.map((a) => [a[0], a[2]]), name: 'Simulated', dash: true },
   ]);
-  const stamps = e.conditions.map((row) => row.events.filter((ev) => e.ids.includes(ev[1])));
-  function cumulative(a) {
-    let n = 0;
-    const points = [[0, 0]];
-    for (const [ms, id, count] of a) {
-      if (ms > 250) break;
-      points.push([ms, n]);
-      n += count;
-      points.push([ms, n]);
-    }
-    return [...points, [250, n]];
-  }
-  const curves = stamps.map(cumulative);
-  const limit = 20 * Math.ceil(Math.max(...curves.map((c) => c.at(-1)[1]), 1) / 20);
+  const palette = [honey, ink, '#b4c8ff'];
+  const series = (fn) =>
+    e.arms.map((row, k) => ({
+      color: palette[k],
+      points: fn(row),
+      name: row.label,
+      dash: k === 2,
+    }));
+  const kTop = Math.ceil(Math.max(...e.arms.flatMap((r) => r.points.map((p) => p[1]))) / 5) * 5;
+  const spikeTop = Math.max(
+    10000,
+    Math.ceil(Math.max(...e.arms.flatMap((r) => r.bySecond)) / 10000) * 10000,
+  );
   graph(
     'recorded',
-    'Total candidate spikes in the doubled leak ratio trials',
-    250,
-    'ms',
-    limit,
-    'Cumulative spikes · 3 cells',
-    [
-      { color: ink, points: curves[0], name: 'Connected' },
-      { color: honey, points: curves[1], name: 'Release off', dash: true },
-    ],
+    'Potassium concentration of the shared fluid',
+    60,
+    's',
+    kTop,
+    'K⁺ · mM',
+    series((r) => r.points),
   );
+  graph(
+    'counts',
+    'Whole-network firing in one-second bins',
+    60,
+    's',
+    spikeTop,
+    'Spikes / second',
+    series((r) =>
+      r.bySecond.flatMap((n, j) => [
+        [j, n],
+        [j + 1, n],
+      ]),
+    ),
+  );
+  const [a, b, c] = e.arms;
+  const count = (n) => n.toLocaleString('en-US');
   txt(
     'finding',
-    'We tested three currents borrowed from a leech model. Neither of the two scaling methods produced a spike in 15 s. The chart shows the first 250 ms of two 60 s trials at twice the leak-scaled conductance, seed 1.',
+    'Fluid K⁺ began at 10 mM and ended at ' +
+      a.bulkK.toFixed(1) +
+      ' mM with the lower estimate, ' +
+      b.bulkK.toFixed(1) +
+      ' mM with the upper estimate and ' +
+      c.bulkK.toFixed(1) +
+      ' mM with release blocked.',
   );
-  txt('outcome', e.conclusion);
+  txt(
+    'outcome',
+    'The model generated ' +
+      count(a.spikes) +
+      ' spikes with the lower estimate and ' +
+      count(c.spikes) +
+      ' with release blocked. Motor neuron MC fired ' +
+      a.MC +
+      ' and ' +
+      c.MC +
+      ' times respectively. No primary band cell fired.',
+  );
+  const slider = el('inspectTime');
+  slider.value = a.bySecond.indexOf(Math.max(...a.bySecond)) + 1;
+  slider.oninput = () => {
+    const t = +slider.value;
+    txt('timeLabel', t - 1 + '–' + t + ' s');
+    for (const line of el('notes').querySelectorAll('.cursor'))
+      line.setAttribute('transform', 'translate(' + (30 + (272 * t) / 60) + ' 0)');
+    el('snapshot').querySelector('tbody').innerHTML = e.arms
+      .map((row, i) => {
+        const [, k, na] = row.points[t * 4];
+        return (
+          '<tr><th style="color:' +
+          palette[i] +
+          '">' +
+          row.label +
+          '</th><td>' +
+          k.toFixed(2) +
+          '</td><td>' +
+          na.toFixed(2) +
+          '</td><td>' +
+          count(row.bySecond[t - 1]) +
+          '</td></tr>'
+        );
+      })
+      .join('');
+  };
+  slider.oninput();
 }

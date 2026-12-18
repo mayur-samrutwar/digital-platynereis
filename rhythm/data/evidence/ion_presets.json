@@ -1,0 +1,43 @@
+{
+  "annelid": {
+    "membrane": "annelid",
+    "initial": "axon",
+    "calibration": "absolute"
+  },
+  "upper": {
+    "membrane": "annelid",
+    "initial": "axon",
+    "calibration": "absolute",
+    "fraction": 0.65
+  },
+  "axonLargePool": {
+    "membrane": "annelid",
+    "initial": "axon",
+    "calibration": "absolute",
+    "bulkRatio": 1
+  },
+  "axonNoPump": {
+    "membrane": "annelid",
+    "initial": "axon",
+    "calibration": "absolute",
+    "capacity": 0
+  },
+  "baseline": {},
+  "absolute": {
+    "calibration": "absolute"
+  },
+  "pumpOff": {
+    "capacity": 0
+  },
+  "extractedLow": {
+    "membrane": "annelid",
+    "initial": "extracted",
+    "calibration": "absolute"
+  },
+  "extractedHigh": {
+    "membrane": "annelid",
+    "initial": "extracted",
+    "calibration": "absolute",
+    "fraction": 0.65
+  }
+}

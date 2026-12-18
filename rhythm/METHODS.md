@@ -2,6 +2,10 @@
 
 [Project overview](../README.md) · [Version history](../CHANGELOG.md) · [Reproduction guide](README.md)
 
+**Current experiment · v3.0.0**
+
+[Ion transport, evidence and controls](TRANSPORT.md) describes the new neuronal equations and their limitations. It supersedes the v2 membrane and pump assumptions below. The wiring, ATP production, ciliary model and receptor calibration are shared across versions.
+
 ## What comes from the larva
 
 The graph and contact list are unchanged from the earlier reconstruction. [The contact audit](../analysis/check_contacts.py) checks all 32,381 directed postsynaptic links against 19,075 ordered pairs. This includes 26,881 contacts from the published 2,675-entry subset plus 5,494 involving extra skeletons and six self-connections. The expanded snapshot has 6,725 traced entries, including effectors, unidentified material and fragments that may belong to larger cells.
@@ -12,7 +16,7 @@ Each of 1,627 classified neurons has a single electrical compartment. A further 
 
 The [authors' cell table](data/neuronal_celltypes_table.csv) matched 55 glutamatergic, 18 cholinergic, four serotonergic, one dopaminergic and one adrenergic classified neuron by skeleton ID. We did not infer fast transmitter identity from peptide or dense-core-vesicle labels alone. Cholinergic and glutamatergic transmission is assumed depolarizing. Serotonin is modeled as slow modulation. Other sources, including the two catecholamine labels, use one randomly assigned polarity per source with a default 50% excitatory prior. The actual receptors, signs and strengths are unresolved. Each random seed also changes the molecular fluctuations and vesicle draws.
 
-## Electrical and energetic assumptions
+## Electrical and energetic assumptions in v2
 
 The [solver](src/engine.js) uses the [circuit model](src/circuit.js) and [receptor fit](data/evidence/receptor.json). No recorded speed, learned weights, stimulation schedule or motor-phase signal is read by the engine.
 
@@ -28,7 +32,7 @@ Each of 72 ciliated cells represents a bundle of cilia. Opposing populations of 
 
 Two-link velocities generate axial force by anisotropic drag. The perpendicular drag coefficient is twice the longitudinal one. A sphere of effective radius 50 µm represents body drag, with 32 equivalent cilia per cell and nominal lengths of 16 or 10 µm. There is no full fluid solver. The axis is fixed. The opposite motor populations have symmetric mechanics and neighboring cilia lack hydrodynamic coupling. This strongly limits the model's ability to generate directed thrust. The 301 muscle entries with MUS labels have calcium and ATP dependent tension, which is logged separately and does not bend the body. No feedback from motion enters a sensory receptor. A failure to swim cannot identify a neural cause by itself.
 
-The drawing is an illustration with reduced neuronal paths. Cilium angles are read from the simulation in a simplified projection by band. The colors saturate outside −66 to −64 mV. Voltage changes within this narrow range are subthreshold. The moving body uses signed axial displacement. Absolute travel sums the magnitude of successive displacements and can be large during rocking.
+The drawing is an illustration with reduced neuronal paths. Cilium angles are read from the simulation in a simplified projection by band. The v3 viewer maps voltage from −80 to 0 mV. The v2 display used a narrow range of −66 to −64 mV that highlighted small subthreshold changes. The moving body uses signed axial displacement. Absolute travel sums the magnitude of successive displacements and can be large during rocking.
 
 ## What the cell identities tell us
 
@@ -91,11 +95,11 @@ The [leech interneuron model](https://pmc.ncbi.nlm.nih.gov/articles/PMC5808133/)
 
 The highest-value evidence would pair cell identity with membrane voltage, input resistance and current responses in the same developmental stage. Calibrate resting state and ion balance independently of firing targets. Then test spontaneous activity and the order of activation across cMN, MC and the primary band against held-out recordings. A useful model should also predict the consequences of blocking cholinergic input or removing MC. Neither simulated movement nor successful electrical predictions establish consciousness.
 
-## Files
+## Archived v2 files
 
 - The 12 standard runs have 10 ms samples, with settings and final counters in same-named JSON files. Standard event rows report sample time, last cell index, skeleton ID and cumulative count. Stress tests and refinements record event time to 0.5 ms, skeleton ID and spike increment. Voltage peaks in saved CSV samples can miss narrow spikes. The internal crossing counters use every integration step.
 - The viewer uses the same equations as Node. The initial positions and anatomy are fixed. A seeded random stream controls channel noise, a separate one controls motors, and further streams handle transmitter signs and release. The default is seed 1. Miniature release controls use seed 2. A change to currents, seed or initial condition restarts the model. Supply can be changed during a live run.
-- To repeat browser checks, run `python3 analysis/browser_check.py` and open the generated check.html. It tests 54 controls and calculations. The other generated pages freeze views for layout inspection.
+- To repeat browser checks, run `python3 analysis/browser_check.py` and open the generated check.html. The check page reports the number of passing controls and calculations. The other generated pages freeze views for layout inspection.
 
 ## Sources
 

@@ -34,7 +34,9 @@ let brain,
 const capacity = 2001,
   vTrace = new Float64Array(capacity),
   aTrace = new Float64Array(capacity),
-  xTrace = new Float64Array(capacity);
+  xTrace = new Float64Array(capacity),
+  naTrace = new Float64Array(capacity),
+  koTrace = new Float64Array(capacity);
 // Retain one second of voltage for interactive inspection of any classified cell.
 const neuralIDs = data.nodes.flatMap((x, i) =>
   x.role.includes('neuron') || (x.role === 'effector' && x.name.startsWith('prototroch_'))
@@ -42,7 +44,8 @@ const neuralIDs = data.nodes.flatMap((x, i) =>
     : [],
 );
 const voltages = new Float32Array(capacity * neuralIDs.length);
-let capture = null;
+let capture = null,
+  stopped = '';
 let index = 0,
   available = 0,
   cellCount = 0;
@@ -62,13 +65,24 @@ function start() {
   };
   brain = physiology(data, {
     ...variation[scheme],
+    transport: JSON.parse(el('ionPlans').textContent)[el('ionMode').value],
     ...variants[el('condition').value],
     seed: +el('seed').value,
   });
   txt(
     'rationale',
     scheme === 'base'
-      ? 'Every change restarts the trial. No stimulus is applied.'
+      ? {
+          annelid: 'Lower pump estimate from Myxicola. No stimulus.',
+          upper: 'Upper pump estimate from Myxicola. No stimulus.',
+          axonLargePool: 'Lower estimate with 4× the shared fluid volume.',
+          axonNoPump: 'Annelid channels. The sodium–potassium pump is disabled.',
+          extractedLow: 'Lower pump estimate. Start with 13 mM Na⁺ and 24 mM Cl⁻ inside.',
+          extractedHigh: 'Upper pump estimate. Start with 13 mM Na⁺ and 24 mM Cl⁻ inside.',
+          baseline: 'Earlier squid channels with a finite fluid pool.',
+          absolute: 'Squid channels with the lower pump estimate.',
+          pumpOff: 'Squid channels. The sodium–potassium pump is disabled.',
+        }[el('ionMode').value]
       : brain.cfg.byCell
         ? {
             partialA: 'Slow Ca in cMNd. Slow Ca and HCN in cMNATO.',
@@ -79,6 +93,8 @@ function start() {
   );
   if (!el('watch0')) setupWatch();
   capture = null;
+  stopped = '';
+  el('play').disabled = false;
   pose.engine = brain;
   pose.x = pose.y = 0;
   index = 0;
@@ -95,6 +111,18 @@ function start() {
       'seed',
       'condition',
       'currents',
+      'ionMode',
+      'bulkNa',
+      'bulkK',
+      'bulkCl',
+      'inventoryError',
+      ...watch
+        .slice(0, 4)
+        .flatMap((i) =>
+          ['NaIn', 'KIn', 'NaOut', 'KOut', 'ClIn', 'ClOut', 'pump'].map(
+            (k) => data.nodes[i].id + '_' + k,
+          ),
+        ),
       'MC_mV',
       'cMNvl_mV',
       'cMNd_mV',
@@ -116,6 +144,22 @@ function save() {
       brain.cfg.seed,
       el('condition').value,
       el('currents').value,
+      el('ionMode').value,
+      brain.ions.bulk.na,
+      brain.ions.bulk.k,
+      brain.ions.bulk.cl,
+      brain.ions.error(),
+      ...watch
+        .slice(0, 4)
+        .flatMap((i) => [
+          brain.nai[i],
+          brain.ki[i],
+          brain.ions.nao[i],
+          brain.ions.ko[i],
+          brain.ions.cli[i],
+          brain.ions.clo[i],
+          brain.pump[i],
+        ]),
       brain.v[mc],
       ...brain.intrinsic.ids.map((i) => brain.v[i]),
       brain.v[brain.bandCells.ids[0]],
@@ -123,15 +167,21 @@ function save() {
   );
 }
 function sample() {
-  let a = 0;
+  let a = 0,
+    na = 0;
   let k = index * neuralIDs.length;
   for (const i of neuralIDs) {
-    if (!brain.bandCells.mask[i]) a += brain.atp[i];
+    if (!brain.bandCells.mask[i]) {
+      a += brain.atp[i];
+      na += brain.nai[i];
+    }
     voltages[k++] = brain.v[i];
   }
   vTrace[index] = brain.v[selected];
   aTrace[index] = a / brain.neurons.length;
   xTrace[index] = brain.x;
+  naTrace[index] = na / brain.neurons.length;
+  koTrace[index] = brain.ions.bulk.k;
   index = (index + 1) % capacity;
   available = Math.min(available + 1, capacity);
   cellCount = Math.min(cellCount + 1, capacity);
@@ -139,7 +189,14 @@ function sample() {
 function advance(steps) {
   for (let j = 0; j < steps; j++) {
     const prev = brain.latest;
-    brain.tick();
+    try {
+      brain.tick();
+    } catch (err) {
+      play(false);
+      stopped = err.message;
+      el('play').disabled = true;
+      return;
+    }
     sample();
     // This breakpoint affects the viewer only. No time or event enters the solver.
     if (prev < 0 && brain.latest >= 0 && el('catch').checked) {
@@ -218,20 +275,25 @@ function plot(id, series, count, lower, upper, color) {
 function render() {
   if (!brain) return;
   const r = brain.report();
-  for (const i of brain.neurons) state.rate[i] = Math.max(0, Math.min(1, (brain.v[i] + 66) / 2));
+  for (const i of brain.neurons) state.rate[i] = Math.max(0, Math.min(1, (brain.v[i] + 80) / 80));
   pose.x = brain.x * Math.cos(pose.angle);
   pose.y = brain.x * Math.sin(pose.angle);
   lens.focus(0);
   lens.draw();
   txt('clock', (brain.ms / 1000).toFixed(3) + ' s');
-  txt('activity', running ? 'No stimulus' : 'Paused');
+  txt('activity', stopped ? 'Stopped' : running ? 'No stimulus' : 'Paused');
   txt(
     'speed',
-    r.spikes + (r.spikes === 1 ? ' spike  ·  ' : ' spikes  ·  ') + r.meanATP.toFixed(2) + ' mM ATP',
+    stopped ||
+      r.spikes +
+        (r.spikes === 1 ? ' spike  ·  ' : ' spikes  ·  ') +
+        r.meanATP.toFixed(2) +
+        ' mM ATP',
   );
   el('dot').style.background = running ? '#9ae3c8' : '#88959d';
   txt('marker', mode === 'body' ? '72 ciliated cells' : '1,627 neurons');
   const flags = [];
+  if (brain.ions.cfg.capacity === 0) flags.push('Pump off');
   if (brain.cfg.byCell) flags.push('RNA hypothesis ' + el('currents').value.slice(-1));
   if (brain.cfg.currents)
     flags.push(
@@ -248,18 +310,54 @@ function render() {
   el('flag').hidden = !flags.length;
   txt('cellLabel', data.nodes[selected].name + ' · mV');
   txt('vRead', brain.v[selected].toFixed(2));
-  txt('aRead', r.meanATP.toFixed(3));
-  txt('xRead', r.axialUM.toFixed(2));
+  const showNa = el('middle').value === 'na',
+    showK = el('rightTrace').value === 'k';
+  txt('aRead', (showNa ? r.meanNa : r.meanATP).toFixed(3));
+  txt('xRead', (showK ? brain.ions.bulk.k : r.axialUM).toFixed(3));
   const rest = brain.bandCells.mask[selected] ? data.receptor.rest : -65;
   plot('volt', vTrace, cellCount, rest - 2, rest + 2, '#95dfca');
-  plot('fuel', aTrace, available, 0, 3, '#b4c8ff');
-  plot('travel', xTrace, available, -2, 2, '#ffcd8d');
+  if (showNa)
+    plot('fuel', naTrace, available, Math.floor(r.meanNa) - 1, Math.ceil(r.meanNa) + 1, '#b4c8ff');
+  else plot('fuel', aTrace, available, 0, 3, '#b4c8ff');
+  if (showK)
+    plot(
+      'travel',
+      koTrace,
+      available,
+      Math.floor(brain.ions.bulk.k) - 1,
+      Math.ceil(brain.ions.bulk.k) + 1,
+      '#ffcd8d',
+    );
+  else plot('travel', xTrace, available, -2, 2, '#ffcd8d');
   if (panel === 'signals') {
     watch.forEach((i, k) => {
       txt('reading' + k, brain.v[i].toFixed(2));
       txt('total' + k, eventsOf(i));
       el('watch' + k).setAttribute('aria-pressed', selected === i);
     });
+    txt('sharedK', brain.ions.bulk.k.toFixed(3) + ' mM');
+    txt('sharedNa', brain.ions.bulk.na.toFixed(3) + ' mM');
+    txt('massError', brain.ions.error().toExponential(1));
+    const i = selected;
+    txt(
+      'selection',
+      brain.bandCells.mask[i]
+        ? 'This ciliated cell uses the measured receptor response. Only neuronal ion pools are modeled.'
+        : data.nodes[i].name +
+            ' · Inside Na⁺ ' +
+            brain.nai[i].toFixed(2) +
+            ', K⁺ ' +
+            brain.ki[i].toFixed(2) +
+            ', Cl⁻ ' +
+            brain.ions.cli[i].toFixed(2) +
+            ' mM. Outside Na⁺ ' +
+            brain.ions.nao[i].toFixed(2) +
+            ', K⁺ ' +
+            brain.ions.ko[i].toFixed(2) +
+            ', Cl⁻ ' +
+            brain.ions.clo[i].toFixed(2) +
+            ' mM.',
+    );
     txt('activeCount', r.neuronsFired + ' / 1,627');
     txt('releases', r.releases);
     const fired = brain.latest;
@@ -316,7 +414,7 @@ function animate(now) {
     balance = Math.min(6, balance + (now - last) * Number(el('rate').value));
     const before = performance.now();
     let done = 0;
-    while (balance >= 0.5 && performance.now() - before < 11) {
+    while (running && balance >= 0.5 && performance.now() - before < 11) {
       advance(1);
       balance -= 0.5;
       done++;
@@ -348,7 +446,7 @@ function view(next) {
   clearTip();
   for (const b of document.querySelectorAll('[data-view]'))
     b.setAttribute('aria-pressed', b.dataset.view === mode);
-  el('hint').innerHTML = mode === 'body' ? 'No external stimulus' : '−66 <i></i> −64 mV';
+  el('hint').innerHTML = mode === 'body' ? 'No external stimulus' : '−80 <i></i> 0 mV';
   render();
 }
 function pin(i) {
@@ -423,7 +521,9 @@ el('supply').onclick = () => {
   supply();
   render();
 };
-el('currents').onchange =
+el('middle').onchange = el('rightTrace').onchange = render;
+el('ionMode').onchange =
+  el('currents').onchange =
   el('condition').onchange =
   el('seed').onchange =
   el('reset').onclick =
@@ -432,7 +532,9 @@ el('export').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([historyRows.join('\n') + '\n'], { type: 'text/csv' }));
   a.download =
-    'rhythm-' +
+    'platynereis-' +
+    el('ionMode').value +
+    '-' +
     el('currents').value +
     '-' +
     el('condition').value +
@@ -447,7 +549,7 @@ window.onkeydown = (e) => {
     inspect('');
     pin(mc);
   }
-  if (e.code === 'Space' && !/SELECT|BUTTON/.test(e.target.tagName)) {
+  if (e.code === 'Space' && !/SELECT|BUTTON|INPUT/.test(e.target.tagName)) {
     e.preventDefault();
     el('play').click();
   }

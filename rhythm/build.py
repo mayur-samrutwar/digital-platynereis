@@ -31,23 +31,35 @@ def evidence():
     def obj(name):
         return json.loads(read("results/" + name + ".json"))
 
-    ids = ["85530", "1560393", "1302189"]
-    runs = [obj("strongConnected"), obj("strongDisconnected")]
     rows = list(csv.reader(read("results/response.csv").splitlines()))[1:]
-    counts = [sum(n for t, i, n in run["events"] if i in ids) for run in runs]
-    late = [
-        sum(n for t, i, n in run["events"] if t > 30000 and i in ids) for run in runs
-    ]
-    text = f"With release enabled the candidates fired {counts[0]} spikes. With release off they fired {counts[1]}. Both trials were silent over the final 30 seconds. Neither MC nor the primary band fired."
-    assert late == [0, 0] and all(
-        r["stats"]["MC"] == r["stats"]["bandEvents"] == 0 for r in runs
-    )
-    return dict(
-        ids=ids,
-        response=[[round(float(v), 5) for v in row] for row in rows],
-        conditions=[dict(events=r["events"]) for r in runs],
-        conclusion=text,
-    )
+    arms = []
+    for key, label in [
+        ("annelid", "Lower"),
+        ("upper", "Upper"),
+        ("axonCut", "Release off"),
+    ]:
+        r = obj("v3/" + key)
+        points = list(csv.DictReader(read("results/v3/" + key + ".csv").splitlines()))
+        arms.append(
+            dict(
+                label=label,
+                points=[
+                    [
+                        float(t["ms"]) / 1000,
+                        round(float(t["bulkK"]), 4),
+                        round(float(t["meanNa"]), 4),
+                    ]
+                    for t in points
+                    if int(t["ms"]) % 250 == 0
+                ],
+                bySecond=r["bySecond"],
+                **{
+                    k: r["summary"][k]
+                    for k in ["spikes", "MC", "bandEvents", "bulkK", "axialUM"]
+                },
+            )
+        )
+    return dict(response=[[round(float(v), 5) for v in row] for row in rows], arms=arms)
 
 
 def build():
@@ -112,12 +124,23 @@ def build():
     html = html.replace("__EVIDENCE__", packed(evidence())).replace(
         "__SCENARIOS__", packed(load("evidence/hypotheses.json"))
     )
+    # The browser receives initial transport parameters separately from the read-only results.
+    presets = json.loads(read("data/evidence/ion_presets.json"))
+    html = html.replace("__PLANS__", packed(presets))
     code = "\n".join(
         read("src/" + part + ".js")
-        for part in ["circuit", "engine", "anatomy", "scene", "figures", "ui"]
+        for part in [
+            "circuit",
+            "transport",
+            "engine",
+            "anatomy",
+            "scene",
+            "figures",
+            "ui",
+        ]
     )
     html = html.replace("__JS__", code)
-    (D / "Rhythm Lab.html").write_text(html)
+    (D / ("Platynereis-v" + version + ".html")).write_text(html)
     print("Built", len(html), "characters")
 
 

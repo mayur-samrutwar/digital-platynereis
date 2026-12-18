@@ -1,37 +1,45 @@
-# Reproducing the spontaneous activity experiment
+# Reproduce v3.0.0
 
-[Project overview](../README.md) · [Methods and evidence](METHODS.md) · [Version history](../CHANGELOG.md)
+[Project overview](../README.md) · [Methods](METHODS.md) · [Version history](../CHANGELOG.md)
 
-## Verify the saved results
+## Check the archive
 
-From the repository root, use Python 3.10 or later and Node.js 20 or later.
+From the repository root, with Python 3.10+ and Node.js 20+ installed, run
 
 ```sh
 sh rhythm/check.sh
 ```
 
-This checks the [reconstructed contacts](../data/contacts.csv), verifies the saved trials, repeats the receptor and transmission checks, and builds the standalone HTML file in this directory. Open the generated file in a browser. The simulation runs locally.
+The check rebuilds the neuron data, counts the 32,381 contacts, verifies pump stoichiometry and ion conservation, checks the archived time series and replays the first 10 ms of each full-network run. It also rebuilds `rhythm/Platynereis-v3.0.0.html`. Open that file in a browser. The experiment runs offline.
 
-## Inspect the burst
+## Inspect a trial
 
-1. Choose **Experiment** and select one of the three candidate neurons.
-2. Enable **Pause after first spike** and choose **Leech · 2× ratio**. This starts a new trial with experimental currents borrowed from a leech model.
-3. Compare the voltage of the selected neuron with that of motor neuron MC. Repeat with **No synaptic release** and the same seed.
-4. Open **ⓘ** to compare the saved trials and the measured postsynaptic response.
+- Select **ⓘ** for the completed trials. Drag the slider across 28–33 s to compare potassium, mean neuronal sodium and spikes. The slider only reads saved results.
+- Choose **Experiment** for a live run. The default uses the lower pump estimate, baseline channels, ATP supply and seed 1. Select **Pause after first spike** to inspect the voltage around the first event. Simulation time advances more slowly than wall time.
+- Change **Start** to **No synaptic release**, or keep release on and change **Ion transport** to **Annelid · upper**. Changing a condition restarts the trial. Select a neuron to inspect its internal and local external ion levels. **Save trial CSV** exports the live run.
+- To check the viewer, run `python3 rhythm/analysis/browser_check.py` after building and open `rhythm/check.html` in Chrome. A successful test shows the number of checks passed.
 
-## Rerun the experiment
+## Rerun the model
+
+The following commands replace the v3 results and redraw the README figure. They can take tens of minutes on a laptop. Adjust the number of parallel processes with `JOBS`.
 
 ```sh
-sh rhythm/reproduce.sh
-python3 docs/plot_spikes.py
+JOBS=3 sh rhythm/reproduce.sh
+python3 docs/plot_ions.py
 ```
 
-The first command replaces the saved results with fresh runs. Allow several minutes. The second redraws the spike raster in the project README from the two saved event logs.
+[Trial definitions](analysis/ions.js) specify every condition. To rerun just the primary comparison after building, use separate processes from the repository root.
 
-- [Standard trials](results/summary.csv) cover the baseline, channel hypotheses and control conditions.
-- [Release enabled](results/strongConnected.json) and [release blocked](results/strongDisconnected.json) contain the stress-test settings, counters and spike times.
-- [Isolated cells](results/isolated.csv) and [ion controls](results/gradients.csv) test whether discharges persist without network input.
-- [Marker overlap](results/markers.json) records which gene-expression profiles partially match the candidate neurons.
-- [Transmission checks](results/diagnostics.json) record the response to a separately induced MC spike.
+```sh
+cd rhythm
+node analysis/ions.js annelid
+node analysis/ions.js upper
+node analysis/ions.js axonCut
+sh check.sh
+```
 
-The [methods](METHODS.md) distinguish measured data, fitted parameters and exploratory assumptions. No swimming recordings, learned weights or stimulus schedule enter the baseline.
+Each [full-network trial](results/v3/) has a CSV time series and a JSON record of the settings, final statistics and one-second counts. [Summary](results/v3/summary.csv) · [Three-cell sensitivity](results/v3/sensitivity.csv) · [Five-minute trials](results/v3/duration.csv) · [Expression profiles](results/v3/profiles.csv)
+
+To repeat the RNA extraction, download the original [Figure 3 source data 2 workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC5747525.1/elife-26349-fig3-data2.xlsx). From `rhythm/`, run `python3 analysis/transport_expression.py /path/to/workbook.xlsx` and then `python3 analysis/transport_profiles.py`. The extractor checks the workbook SHA-256. The reduced data are included.
+
+The archived [v2 instructions](https://github.com/mayur-samrutwar/platynereis-swim/blob/v2.0.0/rhythm/README.md) describe the earlier experiments. Their fixed-concentration controls are excluded from the v3 runner.

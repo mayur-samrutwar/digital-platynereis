@@ -112,7 +112,14 @@ function physiology(data, opts = {}) {
   const E0 = -65,
     Na0 = RT * Math.log(Naout / 60),
     K0 = RT * Math.log(Kout / 400);
-  const temp = Math.pow(3, (T - 273.15 - 6.3) / 10);
+  const annelid = cfg.transport?.membrane === 'annelid';
+  const cap = annelid ? 0.75 : 1;
+  const rates = annelid
+    ? typeof module !== 'undefined'
+      ? require('./transport').annelidRates
+      : annelidRates
+    : null;
+  const temp = Math.pow(3, (T - 273.15 - (annelid ? 5 : 6.3)) / 10);
   // Transition table for independent subunit samples conditioned on a frozen V.
   const stride = 12,
     gates = new Float64Array(2601 * stride);
@@ -121,14 +128,16 @@ function physiology(data, opts = {}) {
   }
   for (let j = 0; j <= 2600; j++) {
     const u = -160 + j / 10;
-    const ab = [
-      0.1 * trap(u + 40),
-      4 * Math.exp(-(u + 65) / 18),
-      0.07 * Math.exp(-(u + 65) / 20),
-      1 / (Math.exp(-(u + 35) / 10) + 1),
-      0.01 * trap(u + 55),
-      0.125 * Math.exp(-(u + 65) / 80),
-    ];
+    const ab = annelid
+      ? rates(u)
+      : [
+          0.1 * trap(u + 40),
+          4 * Math.exp(-(u + 65) / 18),
+          0.07 * Math.exp(-(u + 65) / 20),
+          1 / (Math.exp(-(u + 35) / 10) + 1),
+          0.01 * trap(u + 55),
+          0.125 * Math.exp(-(u + 65) / 80),
+        ];
     for (let q = 0; q < 3; q++) {
       const a = ab[2 * q],
         b = ab[2 * q + 1],
@@ -146,10 +155,14 @@ function physiology(data, opts = {}) {
   const rest = 950 * stride,
     gK0 = 36 * gates[rest + 8] ** 4,
     gNa0 = 120 * gates[rest] ** 3 * gates[rest + 4];
-  // Balance resting Na and K fluxes against 3 Na exported and 2 K imported per ATP.
+  // Only the historical squid control uses a resting pump balance to set the leak.
+  const gNaMax = annelid ? 40 : 120,
+    gKMax = annelid ? 8 : 36;
   const pumpRest = (gK0 * (E0 - K0)) / 2,
-    leakNa = (3 * pumpRest) / (Na0 - E0) - gNa0,
-    leakCl = 0.3 - leakNa;
+    leakNa = annelid
+      ? (0.6 * 1.253) / (RT * Math.log(430 / 25) - E0)
+      : (3 * pumpRest) / (Na0 - E0) - gNa0,
+    leakCl = (annelid ? 0.6 : 0.3) - leakNa;
   const clip = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
   for (let i = 0; i < size; i++) {
     const cell = nodes[i],
@@ -213,6 +226,34 @@ function physiology(data, opts = {}) {
   )
     throw Error('unexpected graph');
   const indices = Int32Array.from(neurons);
+  // The archived v2 analyses omit transport. All v3 experiments provide it.
+  const clFlow = array();
+  const ions = cfg.transport
+    ? (typeof module !== 'undefined' ? require('./transport').ionTransport : ionTransport)(
+        cfg.transport,
+        {
+          ids: indices,
+          area,
+          volume,
+          factor: concentration,
+          nai,
+          ki,
+          atp,
+          ena,
+          ek,
+          pump,
+          rt: RT,
+          restPump: pumpRest,
+          dt: tickMS,
+        },
+      )
+    : null;
+  const ecl = ions ? ions.ecl : null;
+  const initNa = ions ? RT * Math.log(ions.bulk.na / nai[indices[0]]) : Na0;
+  const initK = ions ? RT * Math.log(ions.bulk.k / ki[indices[0]]) : K0;
+  const synNa = -initK / (initNa - initK),
+    synK = initNa / (initNa - initK),
+    hNa = (-21 - initK) / (initNa - initK);
   let ticks = 0,
     totalSpikes = 0,
     lastSource = -1,
@@ -268,6 +309,7 @@ function physiology(data, opts = {}) {
     }
   }
   function pumpState() {
+    if (ions) return ions.prepare();
     for (let a = 0; a < indices.length; a++) {
       const i = indices[a];
       ena[i] = RT * Math.log(Naout / nai[i]);
@@ -287,16 +329,16 @@ function physiology(data, opts = {}) {
         H = h[i],
         K = n[i],
         sigma = gain[i];
-      const sodium = 120 * M * M * M * H + leakNa,
-        potassium = 36 * K * K * K * K;
+      const sodium = gNaMax * M * M * M * H + leakNa,
+        potassium = annelid ? gKMax * K * K : gKMax * K * K * K * K;
       // Split the nonselective cation conductance for a reversal near 0 mV.
       const cation = ge[i] + (0.01 * ser[i]) / (0.1 + ser[i]);
-      let ns = sodium + cation * (-K0 / (Na0 - K0)),
-        ks = potassium + cation * (Na0 / (Na0 - K0));
+      let ns = sodium + cation * synNa,
+        ks = potassium + cation * synK;
       let extra = 0;
       if (intrinsic.flags[i]) {
         // Decompose Ih into Na and K currents to give initial reversal -21 mV.
-        const ratio = (-21 - K0) / (Na0 - K0);
+        const ratio = hNa;
         ns += intrinsic.gP[i] + intrinsic.gH[i] * ratio;
         ks += intrinsic.gH[i] * (1 - ratio);
         extra = intrinsic.gCa[i];
@@ -306,14 +348,15 @@ function physiology(data, opts = {}) {
         extra * (135 - old) +
         ns * (ena[i] - old) +
         ks * (ek[i] - old) +
-        gi[i] * (-75 - old) +
-        leakCl * (E0 - old) -
+        gi[i] * ((ions ? ecl[i] : -75) - old) +
+        leakCl * ((ions ? ecl[i] : E0) - old) -
         pump[i];
-      const u = old + (current * -Math.expm1(-dt * sum)) / sum;
+      const u = old + (current * -Math.expm1((-dt * sum) / cap)) / sum;
       v[i] = u;
       // Average voltage from charge balance under these same frozen conductances.
-      const mid = old + (current - (u - old) / dt) / sum;
+      const mid = old + (current - (cap * (u - old)) / dt) / sum;
       if (extra) cost[i] += Math.max(0, extra * (135 - mid)) * dt * concentration[i] * 0.5;
+      if (ions) clFlow[i] += (leakCl + gi[i]) * (mid - ecl[i]) * dt;
       naFlow[i] += ns * (ena[i] - mid) * dt;
       kFlow[i] += ks * (ek[i] - mid) * dt;
       let A = M + (gates[j] - M) * gates[j + 1];
@@ -322,7 +365,10 @@ function physiology(data, opts = {}) {
       if (sigma) {
         A += sigma * noise() * Math.sqrt(((1 - M) * gates[j + 2] + M * gates[j + 3]) / 180);
         B += sigma * noise() * Math.sqrt(((1 - H) * gates[j + 6] + H * gates[j + 7]) / 60);
-        C += sigma * noise() * Math.sqrt(((1 - K) * gates[j + 10] + K * gates[j + 11]) / 72);
+        C +=
+          sigma *
+          noise() *
+          Math.sqrt(((1 - K) * gates[j + 10] + K * gates[j + 11]) / (annelid ? 36 : 72));
       }
       m[i] = clip(A);
       h[i] = clip(B);
@@ -407,12 +453,15 @@ function physiology(data, opts = {}) {
     bendPower = Math.sqrt(power / Math.max(1, cilia.length));
   }
   function energy() {
+    if (ions) ions.advance(naFlow, kFlow, clFlow);
     for (let a = 0; a < indices.length; a++) {
       const i = indices[a],
         factor = concentration[i],
         cycles = pump[i] * tickMS;
-      nai[i] += (naFlow[i] - 3 * cycles) * factor;
-      ki[i] += (kFlow[i] + 2 * cycles) * factor;
+      if (!ions) {
+        nai[i] += (naFlow[i] - 3 * cycles) * factor;
+        ki[i] += (kFlow[i] + 2 * cycles) * factor;
+      }
       naFlow[i] = kFlow[i] = 0;
       cost[i] += cycles * factor;
       pumpATP += cycles * factor * volume[i] * 602214;
@@ -524,6 +573,7 @@ function physiology(data, opts = {}) {
   return {
     cfg,
     bandCells,
+    ions,
     intrinsic,
     mc,
     tick,

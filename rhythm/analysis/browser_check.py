@@ -1,7 +1,9 @@
 from pathlib import Path
 
 p = Path(__file__).resolve().parents[1]
-html = (p / "Rhythm Lab.html").read_text()
+html = (
+    p / ("Platynereis-v" + (p.parent / "VERSION").read_text().strip() + ".html")
+).read_text()
 body = """
 <script>
 cancelAnimationFrame(frame);
@@ -50,11 +52,24 @@ try{
  ok(Math.abs(aTrace[(index+capacity-1)%capacity]-brain.report().meanATP)<1e-7,'ATP mean');
  ok(el('drawer').scrollWidth<=el('drawer').clientWidth,'panel width');
  for (const name of ['antagonist','silentMC']){el('condition').value=name;el('condition').onchange();ok(brain.cfg.miniHz>0&&(brain.cfg.blockAch||brain.cfg.silenceMC),'intervention');}
- el('resultsLink').click();ok(panel==='notes'&&document.querySelectorAll('#notes polyline').length===4,'figures');
+ el('resultsLink').click();ok(panel==='notes'&&document.querySelectorAll('#notes polyline').length===8,'figures');
+ const t0=brain.ms;
+ el('inspectTime').value=60;el('inspectTime').oninput();
+ ok(brain.ms===t0&&document.querySelectorAll('#snapshot td').length===9,'saved results separate');
+ ok(document.querySelector('#snapshot td').textContent==='38.22','K in completed trial');
  el('return').click();ok(panel==='signals','back');el('close').click();
- el('catch').checked=true;el('condition').value='minis';el('condition').onchange();
- advance(6500);render();
- ok(brain.report().spikes>0&&selected===brain.latest,'spike focus');
+ for(const modeName of Object.keys(JSON.parse(el('ionPlans').textContent))){
+   el('ionMode').value=modeName;el('ionMode').onchange();advance(64);render();
+   ok(brain.ions.error()<1e-10,'mass accounting');
+   ok(brain.ions.bulk.k!==((brain.ions.cfg.initial!=='previous')?10:18.6),'mobile bulk');
+   if(modeName.endsWith('NoPump')||modeName==='pumpOff')ok(brain.report().pumpATP===0,'pump off');
+ }
+ ok(historyRows[0].split(',').length===historyRows[1].split(',').length,'export');
+ el('middle').value='atp';el('middle').onchange();el('rightTrace').value='x';el('rightTrace').onchange();
+ ok(+el('aRead').textContent===+brain.report().meanATP.toFixed(3),'ATP graph');
+ el('ionMode').value='annelid';el('catch').checked=true;el('condition').value='open';el('currents').value='strong';el('currents').onchange();
+ advance(420);render();
+ ok(brain.report().spikes>0&&brain.spikes[selected]>0,'spike focus');
  ok(!running&&Math.max(...vTrace)>-10,'spike record');
  document.querySelector('h1').innerText=checks+' checks passed';
 }catch(err){document.body.style='white-space:pre-wrap';document.body.textContent=err.stack;}

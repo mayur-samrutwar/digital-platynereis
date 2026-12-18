@@ -1,0 +1,40 @@
+{
+  "profiles": 125,
+  "features": {
+    "pump_alpha": 10,
+    "K_leak": 37,
+    "inward_K": 5,
+    "NKCC_like": 10,
+    "pump_beta": 3,
+    "KCC_like": 2
+  },
+  "thresholds": {
+    "0": {
+      "pump_alpha": 122,
+      "K_leak": 91,
+      "inward_K": 43,
+      "NKCC_like": 31,
+      "pump_beta": 104,
+      "KCC_like": 72,
+      "both": 103
+    },
+    "0.5": {
+      "pump_alpha": 115,
+      "K_leak": 79,
+      "inward_K": 25,
+      "NKCC_like": 9,
+      "pump_beta": 91,
+      "KCC_like": 38,
+      "both": 88
+    },
+    "1": {
+      "pump_alpha": 110,
+      "K_leak": 67,
+      "inward_K": 15,
+      "NKCC_like": 7,
+      "pump_beta": 73,
+      "KCC_like": 23,
+      "both": 68
+    }
+  }
+}
