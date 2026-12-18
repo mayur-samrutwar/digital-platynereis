@@ -1,22 +1,37 @@
-# Rhythm Lab · v2.0.0
+# Reproducing the spontaneous activity experiment
 
-From this folder, run `sh check.sh` with Python 3.10+ and Node 20+. Open the generated **Rhythm Lab.html** in a modern browser. Everything runs locally.
+[Project overview](../README.md) · [Methods and evidence](METHODS.md) · [Version history](../CHANGELOG.md)
 
-Choose **Experiment** and click a candidate cell to follow its voltage. The **ⓘ** view compares completed trials and the measured response. To see the failed startup burst, enable **Pause after first spike** and choose **Leech · 2× ratio**. The default uses no added pacemaker currents.
+## Verify the saved results
 
-## What happened
+From the repository root, use Python 3.10 or later and Node.js 20 or later.
 
-The 60 s baseline produced zero neuronal spikes and 0.33 µm of net drift. The three exploratory RNA assignments gave no spikes in 15 s each. The strongest leech currents produced a short discharge with and without synaptic transmission. It stopped before one second, even in finer time-step tests. MC and the main ciliary band never spiked in these trials. We found no sustained rhythm or directed swimming.
+```sh
+sh rhythm/check.sh
+```
 
-One separate test triggered a spike in MC. Voltage rose in 21 of 23 primary band cells. With their acetylcholine response blocked, none responded. This checks transmission inside the model. It cannot establish that the biological pathway has the same strength.
+This checks the [reconstructed contacts](../data/contacts.csv), verifies the saved trials, repeats the receptor and transmission checks, and builds the standalone HTML file in this directory. Open the generated file in a browser. The simulation runs locally.
 
-## Reproduce
+## Inspect the burst
 
-The [shared connectome](../data/) and [version](../VERSION) live at the repository root.
+1. Choose **Experiment** and select one of the three candidate neurons.
+2. Enable **Pause after first spike** and choose **Leech · 2× ratio**. This starts a new trial with experimental currents borrowed from a leech model.
+3. Compare the voltage of the selected neuron with that of motor neuron MC. Repeat with **No synaptic release** and the same seed.
+4. Open **ⓘ** to compare the saved trials and the measured postsynaptic response.
 
-- `sh check.sh` audits the contacts and results, repeats the receptor and transmission checks, and rebuilds the HTML.
-- `sh reproduce.sh` reruns the full experiment, replacing the saved results. Allow several minutes.
-- [Methods and evidence](METHODS.md) describes assumptions, raw sources, reduced data and limitations.
-- [Trial summary](results/summary.csv), [isolated cells](results/isolated.csv), [ion controls](results/gradients.csv) and [marker overlap](results/markers.json) contain the main results. The two strongest stress tests have separate CSV and JSON files named strongConnected and strongDisconnected.
+## Rerun the experiment
 
-No swimming recordings, learned weights, periodic drive or scripted behavior enter the engine. One published postsynaptic voltage trace calibrates a local synaptic response. Ion channel kinetics and most synaptic properties are estimates.
+```sh
+sh rhythm/reproduce.sh
+python3 docs/plot_spikes.py
+```
+
+The first command replaces the saved results with fresh runs. Allow several minutes. The second redraws the spike raster in the project README from the two saved event logs.
+
+- [Standard trials](results/summary.csv) cover the baseline, channel hypotheses and control conditions.
+- [Release enabled](results/strongConnected.json) and [release blocked](results/strongDisconnected.json) contain the stress-test settings, counters and spike times.
+- [Isolated cells](results/isolated.csv) and [ion controls](results/gradients.csv) test whether discharges persist without network input.
+- [Marker overlap](results/markers.json) records which gene-expression profiles partially match the candidate neurons.
+- [Transmission checks](results/diagnostics.json) record the response to a separately induced MC spike.
+
+The [methods](METHODS.md) distinguish measured data, fitted parameters and exploratory assumptions. No swimming recordings, learned weights or stimulus schedule enter the baseline.

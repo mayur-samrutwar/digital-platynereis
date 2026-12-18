@@ -1,6 +1,6 @@
-# Methods and data
+# Startle timing and sensory responses
 
-[Swimming Lab](../README.md) runs locally in a desktop browser. The initial view follows a three-day-old *Platynereis dumerilii* larva at half speed.
+The [v1.0.0 experiment](../CHANGELOG.md) runs locally in a desktop browser. The initial view follows a three-day-old *Platynereis dumerilii* larva at half speed.
 
 ## Try four experiments
 

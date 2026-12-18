@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 360" role="img" aria-labelledby="title desc">
+<title id="title">Candidate neuron spikes with synaptic release enabled and blocked</title>
+<desc id="desc">Each tick is one simulated spike. In both conditions all spikes occurred in the first 206 milliseconds of the 60-second run. Motor neuron MC remained silent.</desc>
+<style>
+            svg { background:#fff; font-family:system-ui,sans-serif; font-size:15px }
+            text { fill:#24333f; font-variant-numeric:tabular-nums }
+            .head { font-size:17px; font-weight:600 }
+            .guide { stroke:#dfe5e9; stroke-width:1 }
+            .on { stroke:#00746b }
+            .off { stroke:#a44716 }
+            @media (prefers-color-scheme:dark) {
+              svg { background:#0d1117 } text { fill:#dce6ea }
+              .guide { stroke:#303b46 } .on { stroke:#63d5bf } .off { stroke:#ffb27d }
+            }
+        </style>
+<text class="head" x="16" y="26">Synaptic release enabled</text>
+<text class="head" x="906" y="26" text-anchor="end">90 spikes</text>
+<path class="guide" d="M122.0 42v104"/>
+<path class="guide" d="M236.7 42v104"/>
+<path class="guide" d="M351.3 42v104"/>
+<path class="guide" d="M466.0 42v104"/>
+<path class="guide" d="M580.7 42v104"/>
+<path class="guide" d="M695.3 42v104"/>
+<path class="guide" d="M810.0 42v104"/>
+<text x="16" y="60">cMNvl</text>
+<path class="guide" d="M122 55H810"/>
+<path class="on" d="M126.59 47v16M140.35 47v16M151.81 47v16M164.43 47v16M174.75 47v16M186.21 47v16M196.53 47v16M205.71 47v16M216.03 47v16M226.35 47v16M235.52 47v16M245.84 47v16M256.16 47v16M265.33 47v16M274.51 47v16M284.83 47v16M294.00 47v16M303.17 47v16M312.35 47v16M351.33 47v16M360.51 47v16M369.68 47v16M378.85 47v16M445.36 47v16M522.19 47v16" stroke-width="2.2"/>
+<text x="906" y="60" text-anchor="end">25</text>
+<text x="16" y="86">cMNd</text>
+<path class="guide" d="M122 81H810"/>
+<path class="on" d="M126.59 73v16M138.05 73v16M150.67 73v16M162.13 73v16M172.45 73v16M182.77 73v16M193.09 73v16M203.41 73v16M213.73 73v16M222.91 73v16M233.23 73v16M242.40 73v16M251.57 73v16M261.89 73v16M271.07 73v16M280.24 73v16M289.41 73v16M298.59 73v16M307.76 73v16M316.93 73v16M326.11 73v16M335.28 73v16M345.60 73v16M354.77 73v16M373.12 73v16M382.29 73v16M400.64 73v16M409.81 73v16M418.99 73v16M428.16 73v16M437.33 73v16M446.51 73v16M464.85 73v16M474.03 73v16M483.20 73v16M510.72 73v16M529.07 73v16M594.43 73v16" stroke-width="2.2"/>
+<text x="906" y="86" text-anchor="end">38</text>
+<text x="16" y="112">cMNATO</text>
+<path class="guide" d="M122 107H810"/>
+<path class="on" d="M126.59 99v16M141.49 99v16M152.96 99v16M164.43 99v16M174.75 99v16M185.07 99v16M194.24 99v16M204.56 99v16M213.73 99v16M224.05 99v16M233.23 99v16M243.55 99v16M252.72 99v16M261.89 99v16M271.07 99v16M280.24 99v16M290.56 99v16M299.73 99v16M318.08 99v16M337.57 99v16M346.75 99v16M355.92 99v16M374.27 99v16M402.93 99v16M421.28 99v16M459.12 99v16M486.64 99v16" stroke-width="2.2"/>
+<text x="906" y="112" text-anchor="end">27</text>
+<text x="16" y="138">MC</text>
+<path class="guide" d="M122 133H810"/>
+<text x="906" y="138" text-anchor="end">0</text>
+<text class="head" x="16" y="173">Synaptic release blocked</text>
+<text class="head" x="906" y="173" text-anchor="end">94 spikes</text>
+<path class="guide" d="M122.0 189v104"/>
+<path class="guide" d="M236.7 189v104"/>
+<path class="guide" d="M351.3 189v104"/>
+<path class="guide" d="M466.0 189v104"/>
+<path class="guide" d="M580.7 189v104"/>
+<path class="guide" d="M695.3 189v104"/>
+<path class="guide" d="M810.0 189v104"/>
+<text x="16" y="207">cMNvl</text>
+<path class="guide" d="M122 202H810"/>
+<path class="off" d="M126.59 194v16M140.35 194v16M151.81 194v16M163.28 194v16M174.75 194v16M185.07 194v16M195.39 194v16M205.71 194v16M216.03 194v16M226.35 194v16M235.52 194v16M244.69 194v16M255.01 194v16M264.19 194v16M274.51 194v16M283.68 194v16M292.85 194v16M302.03 194v16M311.20 194v16M320.37 194v16M330.69 194v16M349.04 194v16M358.21 194v16M367.39 194v16M377.71 194v16" stroke-width="2.2"/>
+<text x="906" y="207" text-anchor="end">25</text>
+<text x="16" y="233">cMNd</text>
+<path class="guide" d="M122 228H810"/>
+<path class="off" d="M126.59 220v16M139.20 220v16M151.81 220v16M163.28 220v16M174.75 220v16M185.07 220v16M195.39 220v16M204.56 220v16M214.88 220v16M224.05 220v16M234.37 220v16M243.55 220v16M252.72 220v16M263.04 220v16M272.21 220v16M281.39 220v16M290.56 220v16M299.73 220v16M308.91 220v16M318.08 220v16M327.25 220v16M336.43 220v16M345.60 220v16M354.77 220v16M373.12 220v16M382.29 220v16M391.47 220v16M400.64 220v16M409.81 220v16M418.99 220v16M428.16 220v16M437.33 220v16M446.51 220v16M464.85 220v16M474.03 220v16M483.20 220v16M529.07 220v16M538.24 220v16M594.43 220v16" stroke-width="2.2"/>
+<text x="906" y="233" text-anchor="end">39</text>
+<text x="16" y="259">cMNATO</text>
+<path class="guide" d="M122 254H810"/>
+<path class="off" d="M126.59 246v16M141.49 246v16M152.96 246v16M164.43 246v16M174.75 246v16M186.21 246v16M196.53 246v16M205.71 246v16M216.03 246v16M226.35 246v16M235.52 246v16M245.84 246v16M255.01 246v16M264.19 246v16M273.36 246v16M283.68 246v16M292.85 246v16M302.03 246v16M311.20 246v16M320.37 246v16M330.69 246v16M339.87 246v16M349.04 246v16M358.21 246v16M376.56 246v16M396.05 246v16M423.57 246v16M452.24 246v16M461.41 246v16M470.59 246v16" stroke-width="2.2"/>
+<text x="906" y="259" text-anchor="end">30</text>
+<text x="16" y="285">MC</text>
+<path class="guide" d="M122 280H810"/>
+<text x="906" y="285" text-anchor="end">0</text>
+<text text-anchor="middle" x="122.0" y="316">0</text>
+<text text-anchor="middle" x="236.7" y="316">50</text>
+<text text-anchor="middle" x="351.3" y="316">100</text>
+<text text-anchor="middle" x="466.0" y="316">150</text>
+<text text-anchor="middle" x="580.7" y="316">200</text>
+<text text-anchor="middle" x="695.3" y="316">250</text>
+<text text-anchor="middle" x="810.0" y="316">300</text>
+<text text-anchor="middle" x="466" y="346">Time since simulation start (ms)</text>
+</svg>

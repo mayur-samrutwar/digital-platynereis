@@ -1,4 +1,6 @@
-# Anatomy, dynamics and limits
+# Spontaneous activity and ciliary control
+
+[Project overview](../README.md) · [Version history](../CHANGELOG.md) · [Reproduction guide](README.md)
 
 ## What comes from the larva
 

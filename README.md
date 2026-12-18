@@ -1,32 +1,40 @@
-# Platynereis · Rhythm Lab v2.0.0
+# Neural control of swimming in *Platynereis dumerilii*
 
-Can a marine worm larva generate its own swimming rhythm? Rhythm Lab simulates 1,627 classified neurons and 32,381 reconstructed contacts without a swimming target or a programmed beat.
+Can the reconstructed nervous system of a marine worm larva generate a sustained swimming rhythm without an imposed motor command?
 
-**[Download Rhythm Lab](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v2.0.0/Rhythm-Lab.html)** · [`d2ee92f`](https://github.com/mayur-samrutwar/platynereis-swim/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) · [Version notes and recovery](CHANGELOG.md) · [Methods](rhythm/METHODS.md) · [Results](rhythm/results/summary.csv)
+**The model did not sustain swimming.** Three candidate neurons fired briefly when we increased their inward currents. The motor neuron that controls the main band of cilia stayed silent.
 
-Open the HTML file in a browser. Choose **Experiment** to follow a cell’s voltage, switch channel hypotheses or cut the ATP supply.
+[Download the simulation](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v2.0.0/Rhythm-Lab.html) · [Methods](rhythm/METHODS.md) · [Data](rhythm/results/) · [Version history](CHANGELOG.md)
 
-![Rhythm Lab showing a brief burst in cMNd during the strongest experimental channel test. The MC motor neuron remains silent.](docs/rhythm-lab.png)
+## Experiment
 
-**Result** — The 60-second baseline produced no spikes. Stronger currents borrowed from a leech model triggered a brief burst even with synaptic release disabled. Neither condition produced sustained swimming.
+We kept the [reconstructed wiring](https://elifesciences.org/articles/97964) fixed across trials. The model includes 1,627 classified neurons and 32,381 synaptic contacts. We supplied ATP and simulated ion channels, pumps and ciliary motion without training the model to swim.
 
-Run `sh rhythm/check.sh` with Python 3.10+ and Node.js 20+ to verify the data and build the simulator. [Reproduce the experiments](rhythm/README.md).
+The [60-second baseline](rhythm/results/rest.json) produced zero neuronal spikes and 0.33 µm of net drift. Because we lack measured channel kinetics for the three [candidate rhythm generators](https://elifesciences.org/articles/26000), we tested currents borrowed from a [leech model](https://pmc.ncbi.nlm.nih.gov/articles/PMC5808133/). We repeated the strongest test with synaptic release blocked.
 
-## Swimming Lab v1.0.0
+![Raster of simulated spikes in three candidate neurons and motor neuron MC. The candidates fired 90 times with synaptic release enabled and 94 times with it blocked. MC never fired.](docs/spikes.svg)
 
-[Try v1 on mrsr.in](https://www.mrsr.in/projects/swimming-lab) · [Download v1](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v1.0.0/Swimming-Lab.html) · [18-second demo](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v1.0.0/Swimming-demo.mp4) · [Methods](docs/methods.md)
+*Each tick marks one simulated spike. The plot shows the first 300 ms of two 60-second trials. Neither trial produced another spike after 206 ms at the default time step.* [Enabled](rhythm/results/strongConnected.json) · [Blocked](rhythm/results/strongDisconnected.json) · [Plot code](docs/plot_spikes.py)
 
-The original model includes a swimming drive, light steering and ripple responses. Across 123 strong startles from nine larvae, adding a muscle delay reduced mean absolute timing error from 48.4 ms to 23.7 ms.
+## Interpretation
+
+**The burst did not require synaptic transmission.** Finer time steps changed the spike counts, but firing stopped within one second in every refinement.
+
+In a [separate test](rhythm/results/diagnostics.json), inducing one spike in motor neuron MC raised the voltage in 21 of 23 target cells. Blocking their acetylcholine response reduced that number to zero.
+
+[Isolated cells](rhythm/results/gradients.csv) stopped firing even when ATP was held constant. Artificially fixing sodium and potassium concentrations sustained rapid firing. The next test is whether the cells can regulate those ions during repeated activity.
+
+## Project progress
+
+[v1.0.0](https://www.mrsr.in/projects/swimming-lab) tested startle timing with an assumed swimming drive. In v2.0.0 we removed that drive to investigate where a rhythm could originate. [Findings and recovery commits](CHANGELOG.md)
 
 <details>
-<summary>See the v1 simulation and timing results</summary>
+<summary>Inspect the simulation and reproduce the results</summary>
 
-[![Modeled activity after a ripple near the head](docs/response.png)](https://www.mrsr.in/projects/swimming-lab)
+Open the downloaded HTML file locally. Choose **Experiment** to follow a cell’s voltage or change the channel assumptions.
 
-![Free swimming in specimen view](docs/swimming.png)
+![A simulated larva with cMNd selected during the brief discharge. The lower traces show voltage, ATP and displacement.](docs/rhythm-lab.png)
 
-![Eye photoreceptors highlighted during a turn toward light](docs/eye-circuit.png)
-
-![Timing error fell for all nine held-out larvae](docs/timing.svg)
+With Python 3.10+ and Node.js 20+, run `sh rhythm/check.sh` to verify the archived trials and rebuild the simulator. [Full reproduction instructions](rhythm/README.md)
 
 </details>
