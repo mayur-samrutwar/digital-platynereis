@@ -2,11 +2,11 @@
 
 A marine worm larva (*Platynereis dumerilii*) swims, turns toward light and reacts to ripples. The model uses 32,381 reconstructed synaptic contacts and visualizes activity in 1,627 classified neurons.
 
-![The simulated larva and its modeled neural activity 36 ms after a ripple near the head](docs/response.png)
+[![The simulated larva and its modeled neural activity 36 ms after a ripple near the head](docs/response.png)](https://www.mrsr.in/projects/swimming-lab)
 
-[Download the simulator](https://github.com/mayur-samrutwar/platynereis-swim/releases/latest/download/Swimming-Lab.html) · [18-second demo](https://github.com/mayur-samrutwar/platynereis-swim/releases/latest/download/Swimming-demo.mp4)
+**[Try it in your browser](https://www.mrsr.in/projects/swimming-lab)** · [Download for offline use](https://github.com/mayur-samrutwar/platynereis-swim/releases/latest/download/Swimming-Lab.html) · [18-second demo](https://github.com/mayur-samrutwar/platynereis-swim/releases/latest/download/Swimming-demo.mp4)
 
-Open the HTML file offline in a desktop browser. Press **H** to send a ripple near the head. Choose **Neurons** to see the response.
+Click the water to send a ripple or choose **Light** to place a light source. Switch to **Neurons** to see the response.
 
 <details>
 <summary>See the simulator and eye circuit</summary>
