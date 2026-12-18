@@ -2,9 +2,9 @@
 
 Each release has a fixed Git tag. The table identifies the source snapshot for each simulator.
 
-| Version | Experiment | Source |
+| Version | Experiment | Release commit |
 | --- | --- | --- |
-| [v2.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v2.0.0) | Rhythm Lab | [v2.0.0](https://github.com/mayur-samrutwar/platynereis-swim/tree/v2.0.0) |
+| [v2.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v2.0.0) | Rhythm Lab | [`d2ee92f7619ad97e1868ba536eb0e238b02dfa7f`](https://github.com/mayur-samrutwar/platynereis-swim/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) |
 | [v1.0.0](https://github.com/mayur-samrutwar/platynereis-swim/releases/tag/v1.0.0) | Swimming Lab | [`4a64695488dce18b835e43d9cff7112d62688923`](https://github.com/mayur-samrutwar/platynereis-swim/commit/4a64695488dce18b835e43d9cff7112d62688923) |
 
 ## v2.0.0 · Rhythm Lab · 2026-12-18

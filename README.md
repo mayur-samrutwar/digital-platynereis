@@ -2,7 +2,7 @@
 
 Can a marine worm larva generate its own swimming rhythm? Rhythm Lab simulates 1,627 classified neurons and 32,381 reconstructed contacts without a swimming target or a programmed beat.
 
-**[Download Rhythm Lab](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v2.0.0/Rhythm-Lab.html)** · [Version notes and recovery](CHANGELOG.md) · [Methods](rhythm/METHODS.md) · [Results](rhythm/results/summary.csv)
+**[Download Rhythm Lab](https://github.com/mayur-samrutwar/platynereis-swim/releases/download/v2.0.0/Rhythm-Lab.html)** · [`d2ee92f`](https://github.com/mayur-samrutwar/platynereis-swim/commit/d2ee92f7619ad97e1868ba536eb0e238b02dfa7f) · [Version notes and recovery](CHANGELOG.md) · [Methods](rhythm/METHODS.md) · [Results](rhythm/results/summary.csv)
 
 Open the HTML file in a browser. Choose **Experiment** to follow a cell’s voltage, switch channel hypotheses or cut the ATP supply.
 
